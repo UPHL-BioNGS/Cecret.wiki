@@ -1,6 +1,11 @@
 - [Home](https://github.com/UPHL-BioNGS/Cecret/wiki/)
 
 - [Usage]()
+  - [command line]()
+    - [gitpod]()
+  - [nextflow tower]()
+
+- [Organism-specific workflows]()
   - [SARS-CoV-2/COVID]()
   - [SARS-CoV-2/COVID wastewater (mixed samples)]()
   - [MPOX (2022 outbreak)]()
