@@ -1,6 +1,6 @@
 - [Home](https://github.com/UPHL-BioNGS/Cecret/wiki/)
 
-- [Usage]()
+- [Usage](https://github.com/UPHL-BioNGS/Cecret/wiki/Usage)
   - [command line]()
     - [gitpod]()
   - [nextflow tower]()
