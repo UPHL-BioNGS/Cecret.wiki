@@ -24,3 +24,5 @@
   - [SARS-CoV-2 tutorial]()
 
 - [Frequently asked questions](https://github.com/UPHL-BioNGS/Cecret/wiki/FAQ)
+
+- [Acknowledgments](https://github.com/UPHL-BioNGS/Cecret/wiki/Credits)
