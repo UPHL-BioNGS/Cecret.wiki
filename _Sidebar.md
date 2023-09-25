@@ -18,4 +18,4 @@
 - [Examples]()
   - [SARS-CoV-2 tutorial]()
 
-- [Frequently asked questions]()
+- [Frequently asked questions](https://github.com/UPHL-BioNGS/Cecret/wiki/FAQ)
