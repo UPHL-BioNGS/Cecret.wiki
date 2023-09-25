@@ -8,7 +8,7 @@
 - [Organism-specific workflows]()
   - [SARS-CoV-2/COVID]()
   - [SARS-CoV-2/COVID wastewater (mixed samples)]()
-  - [MPOX (2022 outbreak)]()
+  - [MPOX (2022 outbreak)](https://github.com/UPHL-BioNGS/Cecret/wiki/MPOX)
   - [Other organisms]()
     - [How to choose a reference]()
 - [Quality metrics]()
