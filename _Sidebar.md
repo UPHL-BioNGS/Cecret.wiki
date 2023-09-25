@@ -11,7 +11,7 @@
   - [MPOX (2022 outbreak)](https://github.com/UPHL-BioNGS/Cecret/wiki/MPOX)
   - [Other organisms]()
     - [How to choose a reference]()
-- [Quality metrics]()
+- [Quality metrics](https://github.com/UPHL-BioNGS/Cecret/wiki/qc)
   - [Primer efficacy]()
   - [Coverage and depth]()
   - [Variants]()
