@@ -163,3 +163,8 @@ In a config file:
 params.markdup = true
 params.minimum_depth = 10
 ```
+
+
+### Other library prep methods
+
+There are amplicon-based methods, bait, and amplicon-bait hybrid library preparation methods which increases the portion of reads for a relevant organism. If there is a common preparation for the **End User**, please submit an [issue](https://github.com/UPHL-BioNGS/Cecret/issues), and we can create a profile or config file. Remember that the bedfiles for the primer schemes and amplicons MUST match the reference. 
