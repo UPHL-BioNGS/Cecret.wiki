@@ -1,4 +1,4 @@
-- [Home]()
+- [Home](https://github.com/UPHL-BioNGS/Cecret/wiki/)
 
 - [Usage]()
   - [SARS-CoV-2/COVID]()
