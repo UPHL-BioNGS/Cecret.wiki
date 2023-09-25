@@ -18,7 +18,7 @@
 
 - [Changing defaults]()
   - [How to change parameters on the command line]()
-  - [How to use a config file]()
+  - [How to use a config file](https://github.com/UPHL-BioNGS/Cecret/wiki/config)
 
 - [Examples]()
   - [SARS-CoV-2 tutorial]()
