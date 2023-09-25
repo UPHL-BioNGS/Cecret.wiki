@@ -1,0 +1,21 @@
+- [Home]()
+
+- [Usage]()
+  - [SARS-CoV-2/COVID]()
+  - [SARS-CoV-2/COVID wastewater (mixed samples)]()
+  - [MPOX (2022 outbreak)]()
+  - [Other organisms]()
+    - [How to choose a reference]()
+- [Quality metrics]()
+  - [Primer efficacy]()
+  - [Coverage and depth]()
+  - [Variants]()
+
+- [Changing defaults]()
+  - [How to change parameters on the command line]()
+  - [How to use a config file]()
+
+- [Examples]()
+  - [SARS-CoV-2 tutorial]()
+
+- [Frequently asked questions]()
