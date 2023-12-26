@@ -7,7 +7,7 @@
   - [output](https://github.com/UPHL-BioNGS/Cecret/wiki/Output)
 
 - [General Usage]()
-  - [SARS-CoV-2]()
+  - [SARS-CoV-2](https://github.com/UPHL-BioNGS/Cecret/wiki/COVID)
     - [Consensus generation and lineage calling from Illumina reads]()
       - [Single-end]()
       - [Paired-end]()
@@ -15,7 +15,7 @@
     - [Lineage determination from freyja, pangolin, and nextclade or vadr assessment from consensus files generated via another workflow]()
     - [Phylogenetic analysis of samples with multiple sequence alignment, phylogenetic tree creation, and snp matrix creation]()
     - [Wastewater sequencing]()
-  - [MPOX]()
+  - [MPOX](https://github.com/UPHL-BioNGS/Cecret/wiki/MPOX)
     - [Consensus generation and lineage calling from Illumina reads]()
     - [Lineage determination from nextclade and vadr quality assessment]()
     - [Phylogenetic analysis of samples with multiple sequence alignment, phylogenetic tree creation, and snp matrix creation]()
