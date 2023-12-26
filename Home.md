@@ -1,6 +1,6 @@
 # Welcome to the Cecret wiki!
 
-**C**onsensus **E**xtraction and **C**ontig **R**econstruction using **E**nriched libraries against a **T**emplate
+**C**onsensus **E**xtraction and **C**ontig **R**econstruction using **E**nriched libraries against a **T**emplate (CECRET)
 
 Named after the beautiful [Cecret lake](https://en.wikipedia.org/wiki/Cecret_Lake)
 
