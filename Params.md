@@ -2,6 +2,8 @@
 
 The defaults for Cecret correspond with paired-end Illumina sequencing files of amplified SARS-CoV-2 with a specified version of the artic primers. This, however, is not the use-case for everyone, so there are many adjustable parameters/params.
 
+A complete list of all params with their default values can be found in [Cecret/nextflow_schema.json](https://github.com/UPHL-BioNGS/Cecret/blob/master/nextflow_schema.json)
+
 ## Using profiles
 
 There are many profiles included in the workflow, and they correspond generally with mpox and SARS-CoV-2 sequencing. 
