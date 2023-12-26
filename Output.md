@@ -94,6 +94,7 @@ cecret
 │   ├── SRR13957177_freyja_lineages.png
 │   └── SRR13957177_variants.tsv
 ├── heatcluster
+│   ├── sorted_matrix.csv
 │   ├── heatcluster_mqc.png
 │   └── heatcluster.png
 ├── igv_reports
