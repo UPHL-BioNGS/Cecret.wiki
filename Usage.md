@@ -19,7 +19,7 @@ nextflow run UPHL-BioNGS/Cecret -c file.config
 More information can be found on the [input fastq files](https://github.com/UPHL-BioNGS/Cecret/wiki/Input) page of this wiki.
 
 ## Results
-Results are roughly organiized into 'params.outdir'/< analysis >/sample.result
+Results are roughly organized into 'params.outdir'/< analysis >/sample.result
 
 A file summarizing all results is found in `'params.outdir'/cecret_results.csv` and `'params.outdir'/cecret_results.txt`.
 
