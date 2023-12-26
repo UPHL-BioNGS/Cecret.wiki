@@ -1,9 +1,9 @@
 # Usage
 
 This workflkow does not run without input files, and there are multiple ways to specify which input files should be used
-- using files in [directories](https://github.com/UPHL-BioNGS/Cecret#getting-files-from-directories)
-- using files specified in a [sample sheet](https://github.com/UPHL-BioNGS/Cecret#using-a-sample-sheet)
-- using params, directories and files specified in a [config file](https://github.com/UPHL-BioNGS/Cecret#using-config-files)
+- using files in [directories](https://github.com/UPHL-BioNGS/Cecret/wiki/Input#files-from-directories)
+- using files specified in a [sample sheet](https://github.com/UPHL-BioNGS/Cecret/wiki/Input#using-a-sample-sheet)
+- using params, directories and files specified in a [config file](https://github.com/UPHL-BioNGS/Cecret/wiki/config)
 
 ```
 # using singularity on paired-end reads in a directory called 'reads'
@@ -16,7 +16,7 @@ nextflow run UPHL-BioNGS/Cecret -profile docker --sample_sheet SampleSheet.csv
 nextflow run UPHL-BioNGS/Cecret -c file.config
 ```
 
-More information can be found on the [results](https://github.com/UPHL-BioNGS/Cecret/wiki/Input) page of this wiki.
+More information can be found on the [input fastq files](https://github.com/UPHL-BioNGS/Cecret/wiki/Input) page of this wiki.
 
 ## Results
 Results are roughly organiized into 'params.outdir'/< analysis >/sample.result
