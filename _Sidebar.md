@@ -28,8 +28,8 @@
   - [Coverage and depth]()
   - [Variants]()
 
-- [Changing defaults]()
-  - [How to change parameters on the command line]()
+- [Changing defaults](https://github.com/UPHL-BioNGS/Cecret/wiki/Params)
+  - [How to change parameters on the command line](https://github.com/UPHL-BioNGS/Cecret/wiki/Params#changing-params-on-the-command-line)
   - [How to use a config file](https://github.com/UPHL-BioNGS/Cecret/wiki/config)
 
 - [Examples]()
