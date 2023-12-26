@@ -3,7 +3,7 @@
 - [Usage](https://github.com/UPHL-BioNGS/Cecret/wiki/Usage)
   - [command line]()
   - [sample sheets]()
-  - [config files]()
+  - [config files](https://github.com/UPHL-BioNGS/Cecret/wiki/config)
   - [output](https://github.com/UPHL-BioNGS/Cecret/wiki/Output)
 
 - [General Usage]()
