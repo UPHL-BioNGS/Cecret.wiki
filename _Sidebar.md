@@ -4,6 +4,7 @@
   - [command line]()
     - [gitpod]()
   - [nextflow tower]()
+  - [output](https://github.com/UPHL-BioNGS/Cecret/wiki/Output)
 
 - [General Usage]()
   - [SARS-CoV-2]()
