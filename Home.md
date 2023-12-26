@@ -2,6 +2,22 @@
 
 **C**onsensus **E**xtraction and **C**ontig **R**econstruction using **E**nriched libraries against a **T**emplate (CECRET)
 
+
+```mermaid
+---
+Cecret
+---
+flowchart LR
+fastq --> cleaning
+cleaning --> alignment
+reference --> alignment
+alignment --> A[primer trimming]
+B[primer schema] --> A
+A --> consensus
+
+```
+
+
 This workflow is for intended for amplicon-based NGS libraries and an intended reference. There are options to skip primer removal, but there are no options to skip alignment to a reference. There are two references [supplied with this workflow](https://github.com/UPHL-BioNGS/Cecret/tree/master/genomes) : MN908947.3 for [SARS-CoV-2 analysis]() and NC_063383.1 for [mpox analysis](). There are several primer schemes [supplied with this workflow](https://github.com/UPHL-BioNGS/Cecret/tree/master/schema) which are listed in their corresponding subspecies workflow. The primer scheme and reference fasta file may be supplied by the end user.
 
 
