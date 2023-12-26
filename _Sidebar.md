@@ -1,6 +1,7 @@
 - [Home](https://github.com/UPHL-BioNGS/Cecret/wiki/)
 
 - [Usage](https://github.com/UPHL-BioNGS/Cecret/wiki/Usage)
+  - [Input](https://github.com/UPHL-BioNGS/Cecret/wiki/Input)
   - [command line]()
   - [sample sheets]()
   - [config files](https://github.com/UPHL-BioNGS/Cecret/wiki/config)
