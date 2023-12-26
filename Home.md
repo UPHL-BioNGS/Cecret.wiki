@@ -2,6 +2,11 @@
 
 **C**onsensus **E**xtraction and **C**ontig **R**econstruction using **E**nriched libraries against a **T**emplate (CECRET)
 
+This workflow is for intended for amplicon-based NGS libraries and an intended reference. There are options to skip primer removal, but there are no options to skip alignment to a reference. There are two references [supplied with this workflow](https://github.com/UPHL-BioNGS/Cecret/tree/master/genomes) : MN908947.3 for [SARS-CoV-2 analysis]() and NC_063383.1 for [mpox analysis](). There are several primer schemes [supplied with this workflow](https://github.com/UPHL-BioNGS/Cecret/tree/master/schema) which are listed in their corresponding subspecies workflow. The primer scheme and reference fasta file may be supplied by the end user.
+
+
+## Introduction
+
 Named after the beautiful [Cecret lake](https://en.wikipedia.org/wiki/Cecret_Lake)
 
 Location: 40.570°N 111.622°W , Elevation: 9,875 feet (3,010 m), [Hiking level: easy](https://www.alltrails.com/trail/us/utah/cecret-lake-trail)
@@ -13,11 +18,9 @@ Location: 40.570°N 111.622°W , Elevation: 9,875 feet (3,010 m), [Hiking level:
 
 ([Image credit: Intermountain Healthcare](https://intermountainhealthcare.org/services/wellness-preventive-medicine/live-well/move-well/healthy-hikes/find-a-hike/cecret-lake/))
 
-## Introduction
+
 
 Cecret was originally developed by [@erinyoung](https://github.com/erinyoung) at the [Utah Public Health Laborotory](https://uphl.utah.gov/) for SARS-COV-2 sequencing with the [artic](https://artic.network/ncov-2019/ncov2019-bioinformatics-sop.html)/Illumina hybrid library prep workflow for MiSeq data with protocols [here](https://www.protocols.io/view/sars-cov-2-sequencing-on-illumina-miseq-using-arti-bffyjjpw) and [here](https://www.protocols.io/view/sars-cov-2-sequencing-on-illumina-miseq-using-arti-bfefjjbn). This nextflow workflow, however, is flexible for many additional organisms and primer schemes as long as the reference genome is "_small_" and "_good enough_." In 2022, [@tives82](https://github.com/tives82) added in contributions for Monkeypox virus, including converting IDT's primer scheme to NC_063383.1 coordinates. We are grateful to everyone that has contributed to this repo.
-
-The nextflow workflow was built to work on linux-based operating systems. Additional config options are needed for cloud batch usage.
 
 The library preparation method greatly impacts which bioinformatic tools are recommended for creating a consensus sequence. For example, amplicon-based library preparation methods will required primer trimming and an elevated minimum depth for base-calling. Some bait-derived library preparation methods have a PCR amplification step, and PCR duplicates will need to be removed. This has added complexity and several (admittedly confusing) options to this workflow. Please submit an [issue](https://github.com/UPHL-BioNGS/Cecret/issues) if/when you run into issues.
 
@@ -37,7 +40,7 @@ The default usage of Cecret is to run on fastq files for SARS-CoV-2 sequencing.
 nextflow run UPHL-BioNGS/Cecret -profile singularity --reads reads 
 ```
 
-There are, however, a lot of ways this workflow can be adjusted. Cecret does include 100 parameters after all. There are also only so many words a typical end user is willing to read to understand how to adjust these parameters for their use case. We've divided this wiki into sections of reading that we think a typical user will be able to absorb, but please [create an issue](https://github.com/UPHL-BioNGS/Cecret/issues) if something is unclear.
+There are, however, a lot of ways this workflow can be adjusted. Cecret does include 100+ parameters after all. There are also only so many words a typical end user is willing to read to understand how to adjust these parameters for their use case. We've divided this wiki into sections of reading that we think a typical user will be able to absorb, but please [create an issue](https://github.com/UPHL-BioNGS/Cecret/issues) if something is unclear.
 
 Typical use-cases with wiki pages:
 - [SARS-CoV-2]()
