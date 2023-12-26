@@ -32,8 +32,12 @@
   - [How to change parameters on the command line](https://github.com/UPHL-BioNGS/Cecret/wiki/Params#changing-params-on-the-command-line)
   - [How to use a config file](https://github.com/UPHL-BioNGS/Cecret/wiki/config)
 
-- [Examples]()
-  - [SARS-CoV-2 tutorial]()
+- [Examples](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorials)
+  - [Default settings with SARS-CoV-2](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1)
+  - [SARS-CoV-2 wastewater](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_2)
+  - [SAS-CoV-2 phylogenetic analysis](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_3)
+  - [2022 MPOX](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_4)
+  - [Ebola](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_5)
 
 - [General information]()
   - [The "human" story behind Cecret]()
