@@ -2,8 +2,7 @@
 
 - [Usage](https://github.com/UPHL-BioNGS/Cecret/wiki/Usage)
   - [command line]()
-    - [gitpod]()
-  - [nextflow tower]()
+  - [config files]()
   - [output](https://github.com/UPHL-BioNGS/Cecret/wiki/Output)
 
 - [General Usage]()
