@@ -121,6 +121,7 @@ There are more features to this workflow
 - [using a sample sheet]()
 - [using a different primer set]()
 - [determining relatedness]()
+- [using wastewater samples]()
 - [list of other tutorials]()
 
 
