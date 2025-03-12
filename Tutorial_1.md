@@ -122,7 +122,7 @@ There are more features to this workflow
 - [using a different primer set]()
 - [determining relatedness]()
 - [using wastewater samples]()
-- [list of other tutorials]()
+- [list of other tutorials](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorials#tutorials)
 
 
 
