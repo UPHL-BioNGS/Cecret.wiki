@@ -3,12 +3,12 @@
 The original use-case for running `Cecret` was for SARS-CoV-2 consensus creation and lineage determination, and this remains the default purpose for this workflow.
 
 Steps in this tutorial:
-- [Downloading some sample fastq files]()
-- [Creating the sample sheet]()
-- [Start the workflow]()
-- [Look through the results]()
-  - [The summary file]()
-  - [The consensus sequences]()
+- [Downloading some sample fastq files](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_sample_sheet#step-1-downloading-some-sample-fastq-files)
+- [Creating the sample sheet](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_sample_sheet#step-2-creating-the-sample-sheet)
+- [Start the workflow](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_sample_sheet#step-3-start-the-workflow)
+- [Look through the results](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_sample_sheet#step-4-look-through-the-results)
+  - [The summary file](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_sample_sheet#the-summary-file)
+  - [The consensus sequences](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_sample_sheet#the-consensus-fasta-sequences)
 
 ## Step 1. Downloading some sample fastq files
 
