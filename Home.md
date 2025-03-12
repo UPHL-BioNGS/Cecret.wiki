@@ -18,7 +18,7 @@ A --> consensus
 ```
 
 
-This workflow is for intended for amplicon-based NGS libraries and an intended reference. There are options to skip primer removal, but there are no options to skip alignment to a reference. 
+This workflow is for intended for amplicon-based NGS libraries and an expected reference. There are options to skip primer removal, but there are no options to skip alignment to a reference. 
 
 There are several [references](https://github.com/UPHL-BioNGS/Cecret/tree/master/genomes) and [primer schemes](https://github.com/UPHL-BioNGS/Cecret/tree/master/schema) supplied with this workflow which are listed in their corresponding subspecies workflow. More can be added if the reference is small. Please [submit an issue](https://github.com/UPHL-BioNGS/Cecret/issues) to let us know what else we should include.
 
@@ -103,14 +103,12 @@ Cecret is a nextflow workflow that strings together a variety of tools, and woul
 - [mafft](https://mafft.cbrc.jp/alignment/software/) - for multiple sequence alignment (optional, relatedness must be set to "true")
 - [minimap2](https://github.com/lh3/minimap2) - an alternative to bwa
 - [multiqc](https://multiqc.info/) - summary of results
-- [nextalign](https://github.com/neherlab/nextalign) - for phylogenetic tree generation (optional, relatedness must be set to "true", and msa must be set to "nextalign")
 - [nextclade](https://clades.nextstrain.org/) - for SARS-CoV-2 clade classification
 - [pango-aliasor](https://github.com/corneliusroemer/pango_aliasor) - to identify parent pangolin lineages
 - [pangolin](https://github.com/cov-lineages/pangolin) - for SARS-CoV-2 lineage classification
-- [pangolincollapse](https://github.com/MDU-PHL/pango-collapse) - to identify parent pangolin lineages
+- [pango_aliasor](https://github.com/corneliusroemer/pango_aliasor) - to identify parent pangolin lineages
 - [phytreeviv](https://github.com/moshi4/phyTreeViz) - for visualization of the phylogenetic tree
 - [samtools](http://www.htslib.org/) - for QC metrics and sorting; optional primer trimmer; optional converting bam to fastq files; optional duplication marking
 - [seqyclean](https://github.com/ibest/seqyclean) - for cleaning reads
 - [snp-dists](https://github.com/tseemann/snp-dists) - for relatedness determination (optional, relatedness must be set to "true")
 - [vadr](https://github.com/ncbi/vadr) - for annotating fastas like NCBI
-- [viridian](https://github.com/iqbal-lab-org/viridian) - for primer detection and trimming
