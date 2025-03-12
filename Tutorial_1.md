@@ -3,9 +3,11 @@
 The original use-case for running `Cecret` was for SARS-CoV-2 consensus creation and lineage determination, and this remains the default purpose for this workflow.
 
 Steps in this tutorial:
-- [Downloading some sample fastq files]()
-- [Start the workflow]()
-- [Look through the results]()
+- [Downloading some sample fastq files](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1#step-1-downloading-some-sample-fastq-files)
+- [Start the workflow](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1#step-2-start-the-workflow)
+- [Look through the results](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1#step-3-look-through-the-results)
+  - [The summary file](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1#the-summary-file)
+  - [The consensus sequences](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1#the-consensus-fasta-sequences)
 
 ## Step 1. Downloading some sample fastq files
 
@@ -83,3 +85,43 @@ Explanation of columns:
 ### The consensus fasta sequences
 
 The consensus sequences generated via Cecret can be used for submission to [GISAID](https://gisaid.org/), [GENBANK](https://submit.ncbi.nlm.nih.gov/), and other repositories.
+
+They are located in `cecret/consensus`
+
+```bash
+$ ls cecret/consensus/
+test1.consensus.fa  test2.consensus.fa  test3.consensus.fa
+```
+
+This tutorial produced three fasta files: test1.consensus.fa, test2.consensus.fa, and test3.consensus.fa
+
+The inside of the files look something like this
+```bash
+$ head cecret/consensus/test1.consensus.fa 
+>test1
+AAAATCTGTGTGGCTGTCACTCGGCTGCATGCTTAGTGCACTCACGCAGTATAATTAATAACTAATTACTGTCGT
+TGACAGGACACGAGTAACTCGTCTATCTTCTGCAGGCTGCTTACGGTTTCGTCCGTGTTGCAGCCGATCATCAGC
+ACATCTAGGTTTTGTCCGGGTGTGACCGAAAGGTAAGATGGAGAGCCTTGTCCCTGGTTTCAACGAGAAAACACA
+CGTCCAACTCAGTTTGCCTGTTTTACAGGTTCGCGACGTGCTCGTACGTGGCTTTGGAGACTCCGTGGAGGAGGT
+CTTATCAGAGGCACGTCAACATCTTAAAGATGGCACTTGTGGCTTAGTAGAAGTTGAAAAAGGCGTTTTGCCTCA
+ACTTGAACAGCCCTATGTGTTCATCAAACGTTCGGATGCTCGAACTGCACCTCATGGTCATGTTATGGTTGAGCT
+GGTAGCAGAACTCGAAGGCATTCAGTACGGTTGTAGTGGTGAGACACTTGGTGTCCTTGTCCCTCATGTGGGCGA
+AATACCAGTGGCTTACCGCAAGGTTCTTCTTCGTAAGAACGGTAATAAAGGAGCTGGTGGCCATAGGTACGGCGC
+CGATCTAAAGTCATTTGACTTAGGCGACGAGCTTGGCACTGATCCTTATGAAGATTTTCAAGAAAACTGGAACAC
+```
+
+These fasta files have unique headers, so files can be combined into a multifasta with something like
+
+```bash
+cat cecret/consensus/* > combined.fasta
+```
+
+There are more features to this workflow
+- [using a kraken2 database]()
+- [using a sample sheet]()
+- [using a different primer set]()
+- [determining relatedness]()
+- [list of other tutorials]()
+
+
+
