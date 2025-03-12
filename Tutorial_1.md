@@ -117,7 +117,7 @@ cat cecret/consensus/* > combined.fasta
 ```
 
 There are more features to this workflow
-- [using a kraken2 database]()
+- [using a kraken2 database](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_kraken2)
 - [using a sample sheet]()
 - [using a different primer set]()
 - [determining relatedness]()
