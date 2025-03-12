@@ -1,4 +1,4 @@
-# Tutorial : Default settings with SARS-CoV-2
+# Tutorial : Default settings with SARS-CoV-2 using a sample sheet
 
 The original use-case for running `Cecret` was for SARS-CoV-2 consensus creation and lineage determination, and this remains the default purpose for this workflow.
 
