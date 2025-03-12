@@ -5,12 +5,12 @@ The original use-case for running `Cecret` was for SARS-CoV-2 consensus creation
 A fun fact was that when SARS-CoV-2 became prominent in the early 2020s, there was not yet a SARS-CoV-2 reference in one of the standard kraken2 databases. This is why kraken2 analysis will always be optional is included only as a QC metric.
 
 Steps in this tutorial:
-- [Downloading some sample fastq files](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1#step-1-downloading-some-sample-fastq-files)
-- [Downloading a kraken2 database](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1#step-1-downloading-some-sample-fastq-files)
-- [Start the workflow](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1#step-2-start-the-workflow)
-- [Look through the results](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1#step-3-look-through-the-results)
-  - [The summary file](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1#the-summary-file)
-  - [The consensus sequences](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1#the-consensus-fasta-sequences)
+- [Downloading some sample fastq files](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_kraken2#step-1-downloading-some-sample-fastq-files)
+- [Downloading a kraken2 database](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_kraken2#step-2-downloading-the-kraken2-database)
+- [Start the workflow](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_kraken2#step-3-start-the-workflow)
+- [Look through the results](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_kraken2#step-4-look-through-the-results)
+  - [The summary file](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_kraken2#the-summary-file)
+  - [The consensus sequences](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_kraken2#the-consensus-fasta-sequences)
 
 ## Step 1. Downloading some sample fastq files
 
@@ -56,7 +56,7 @@ Now the workflow can be run using the following command
 nextflow run UPHL-BioNGS/Cecret -profile docker --reads reads --kraken2_db kraken2_db
 ```
 
-## Step 3. Look through the results
+## Step 4. Look through the results
 
 
 ### The summary file
