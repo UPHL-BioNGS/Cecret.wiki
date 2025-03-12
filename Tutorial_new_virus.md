@@ -5,12 +5,12 @@
 For the purpose of this tutorial, assume that vampirism has suddenly emerged. A reference genome and primer scheme exist for the causative virus, but no additional containerized tools for lineage determination or other analyses are available. The following steps outline the process for analyzing viral samples.
 
 Steps in this tutorial:
-- [Downloading some sample fastq files]()
-- [Download the reference files]()
-- [Start the workflow]()
-- [Look through the results]()
-  - [The summary file]()
-  - [The consensus sequences]()
+- [Downloading some sample fastq files](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_new_virus#step-1-downloading-some-sample-fastq-files)
+- [Download the reference files](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_new_virus#step-2-download-the-reference-files)
+- [Start the workflow](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_new_virus#step-4-start-the-workflow)
+- [Look through the results](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_new_virus#step-5-look-through-the-results)
+  - [The summary file](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_new_virus#the-summary-file)
+  - [The consensus sequences](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_new_virus#the-consensus-fasta-sequences)
 
 ## Step 1. Downloading some sample fastq files
 
@@ -169,18 +169,6 @@ cat cecret/consensus/* > combined.fasta
 
 There are more features to this workflow
 - [list of other tutorials]()
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 Side note: I kept trying to find real samples to do this with, but then I kept finding datasets in nextclade, so I ended up having to create my own by butchering some SARS-CoV-2 data.
