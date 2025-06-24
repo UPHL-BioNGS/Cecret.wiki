@@ -1319,7 +1319,7 @@ The multiqc report aggregates data across your samples into one file. Open the '
 
 ## Nextflow output
 
-Nextflow will also produce files. These files are more about the resources that your system used than about analysis of the data.
+Nextflow will also produce files. These files are more about the resources that the system used than about analysis of the data. They are found in `{params.outdir}/pipeline_info/`.
 
 ### nf-*-reports.tsv
 
