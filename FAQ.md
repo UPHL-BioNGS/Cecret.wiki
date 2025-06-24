@@ -1,4 +1,4 @@
-# Frequently asked questions (FAQ)
+# Frequently Asked Questions (FAQ)
 
 ## What do I do if I encounter an error?
 
@@ -12,13 +12,11 @@ Be sure to include the command that was used, what config file was used, and wha
 The multiqc report aggregates data across your samples into one file. Open the 'cecret/multiqc/multiqc_report.html' file with your favored browser. There tables and graphs are generated for 'General Statistics', 'Samtools stats', 'Samtools flagstats', 'FastQC', 'iVar', 'SeqyClean', 'Fastp', 'Pangolin', and 'Kraken2'.
 
 ### Example fastqc graph
-![alt text](images/multiqc_fastqc.png)
+
 
 ### Example kraken2 graph
-![alt text](images/multiqc_kraken2.png)
 
 ### Example pangolin graph
-![alt text](images/multiqc_pangolin.png)
 
 ## What if I want to test the workflow?
 
@@ -127,7 +125,100 @@ params.reference_genome
 params.primer_bed
 params.species = 'other'
 ```
+## How do I fix the "paired reads have different names" error?
 
+This error is from bwa. It looks something like this.
+
+```
+ERROR ~ Error executing process > 'CECRET:CONSENSUS:BWA (ERR5743893)'
+
+Caused by:
+  Process `CECRET:CONSENSUS:BWA (ERR5743893)` terminated with an error exit status (1)
+
+
+Command executed:
+
+  mkdir -p bwa logs/CECRET:CONSENSUS:BWA
+  log=logs/CECRET:CONSENSUS:BWA/ERR5743893.101b24c2-b3f5-4bae-bb0e-fe153c0aa747.log
+  
+  # time stamp + capturing tool versions
+  date > $log
+  echo "bwa $(bwa 2>&1 | grep Version )" >> $log
+  bwa_version=$(bwa 2>&1 | grep Version | awk '{print $NF}')
+  
+  # index the reference fasta file
+  bwa index MN908947.3.fasta
+  
+  # bwa mem command
+  bwa mem        -t 12       MN908947.3.fasta       ERR5743893_clean_PE1.fastq.gz ERR5743893_clean_PE2.fastq.gz       > bwa/ERR5743893.sam
+  
+  cat <<-END_VERSIONS > versions.yml
+  "CECRET:CONSENSUS:BWA":
+    bwa: $(bwa 2>&1 | grep Version | awk '{print $NF}')
+    container: staphb/bwa:0.7.19
+  END_VERSIONS
+
+Command exit status:
+  1
+
+Command output:
+  (empty)
+
+Command error:
+  [bwa_index] Pack FASTA... 0.00 sec
+  [bwa_index] Construct BWT for the packed sequence...
+  [bwa_index] 0.01 seconds elapse.
+  [bwa_index] Update BWT... 0.00 sec
+  [bwa_index] Pack forward-only FASTA... 0.00 sec
+  [bwa_index] Construct SA from BWT and Occ... 0.00 sec
+  [main] Version: 0.7.19-r1273
+  [main] CMD: bwa index MN908947.3.fasta
+  [main] Real time: 0.018 sec; CPU: 0.011 sec
+  [M::bwa_idx_load_from_disk] read 0 ALT contigs
+  [M::process] read 333450 sequences (65032307 bp)...
+  [M::mem_pestat] # candidate unique pairs for (FF, FR, RF, RR): (1, 161952, 81, 9)
+  [M::mem_pestat] skip orientation FF as there are not enough pairs
+  [M::mem_pestat] analyzing insert size distribution for orientation FR...
+  [M::mem_pestat] (25, 50, 75) percentile: (381, 387, 393)
+  [M::mem_pestat] low and high boundaries for computing mean and std.dev: (357, 417)
+  [M::mem_pestat] mean and std.dev: (389.66, 10.23)
+  [M::mem_pestat] low and high boundaries for proper pairs: (345, 431)
+  [M::mem_pestat] analyzing insert size distribution for orientation RF...
+  [M::mem_pestat] (25, 50, 75) percentile: (3275, 7351, 8711)
+  [M::mem_pestat] low and high boundaries for computing mean and std.dev: (1, 19583)
+  [M::mem_pestat] mean and std.dev: (5738.27, 3096.21)
+  [M::mem_pestat] low and high boundaries for proper pairs: (1, 25019)
+  [M::mem_pestat] skip orientation RR as there are not enough pairs
+  [M::mem_pestat] skip orientation RF
+  [mem_sam_pe] paired reads have different names: "ERR5743893.198327", "ERR5743893.198566"
+
+Work dir:
+  /Volumes/NGS_2/Bioinformatics/eriny/testing_cecret/2025-06-24/work/75/d0edc6e410e2b2d18ab5dc00f2a12e
+
+Container:
+  staphb/bwa:0.7.19
+
+Tip: when you have fixed the problem you can continue the execution adding the option `-resume` to the run command line
+
+ -- Check '.nextflow.log' file for details
+```
+
+There is not an option to fix this in the workflow, but reads can be pre-processed with something like BBTools' [repair.sh](https://archive.jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/repair-guide/). 
+
+```bash
+repair.sh in1=broken1.fq in2=broken2.fq out1=fixed1.fq out2=fixed2.fq outs=singletons.fq repair
+```
+
+Then the `fixed` files can be used as input.
+
+
+This is generally due to how the fastq files were created. We have found it to be an uncommon occurrence, but if this if this is something normal, please [submit an issue](https://github.com/UPHL-BioNGS/Cecret/issues) and we'll add this step by defaul.
+
+Alternatively, switching to using minimap2 instead of bwa will bypass this. 
+
+```bash
+nextflow run UPHL-BioNGS/Cecret <normal flags and params> --aligner minimap2
+```
 
 ## What if I need to filter out human reads or I only want reads that map to my reference?
 
