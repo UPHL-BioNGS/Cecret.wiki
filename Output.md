@@ -1286,7 +1286,7 @@ cecret/
 
 
 ## Final files
-There are two main files that summarize the information from this workflow. One is a csv file with the key result from each process, and one is the multiqc report. The default location for these files is `cecret/cecret_results.csv` and `cecret/multiqc/multiqc_report.html`. If using an alternative destination, set `params.outdir` to your preferred destination (see: [instructions on how to adjust parameters]()).
+There are two main files that summarize the information from this workflow. One is a csv file with the key result from each process, and one is the multiqc report. The default location for these files is `cecret/cecret_results.csv` and `cecret/multiqc/multiqc_report.html`. If using an alternative destination, set `params.outdir` to your preferred destination (see: instructions on how to adjust parameters [on the command line](https://github.com/UPHL-BioNGS/Cecret/wiki/Params#changing-params-on-the-command-line) or with a [config file](https://github.com/UPHL-BioNGS/Cecret/wiki/config)).
 
 ### Summary csv file
 There are summary files for each run found at `cecret/cecret_results.csv` and `cecret/cecret_results.txt`. These two files are exactly the same except for the delimiter used to separate the columns.
