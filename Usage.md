@@ -90,7 +90,6 @@ params.markdup = true
 params.minimum_depth = 10
 ```
 
-
 ### Other library prep methods
 
 There are amplicon-based methods, bait, and amplicon-bait hybrid library preparation methods which increases the portion of reads for a relevant organism. If there is a common preparation for the **End User**, please submit an [issue](https://github.com/UPHL-BioNGS/Cecret/issues), and we can create a profile or config file. Remember that the bedfiles for the primer schemes and amplicons MUST match the reference. 
@@ -99,3 +98,69 @@ There are amplicon-based methods, bait, and amplicon-bait hybrid library prepara
 ```
 nextflow pull UPHL-BioNGS/Cecret
 ```
+
+## Optional toggles:
+
+### Using fastp to clean reads instead of seqyclean
+
+```
+nextflow run UPHL-BioNGS/Cecret -profile singularity --cleaner fastp
+```
+
+Or set `params.cleaner = 'fastp'` in a config file
+
+### Using samtools to trim amplicons instead of ivar
+
+```
+nextflow run UPHL-BioNGS/Cecret -profile singularity --trimmer samtools
+```
+
+Or set `params.trimmer = 'samtools'` in a config file
+
+### Skipping primer trimming completely
+
+```
+nextflow run UPHL-BioNGS/Cecret -profile singularity --trimmer none
+```
+
+Or set `params.trimmer = 'none'` in a config file
+
+### Using minimap2 to align reads instead of bwa
+
+```
+nextflow run UPHL-BioNGS/Cecret -profile singularity --aligner minimap2
+```
+
+Or set `params.aligner = 'minimap2'` in a config file
+
+## Determining relatedness
+
+To create a multiple sequence alignment and corresponding phylogenetic tree and SNP matrix, set `params.relatedness = true` or
+
+```
+nextflow run UPHL-BioNGS/Cecret -profile singularity --relatedness true
+```
+
+## Classify reads with custom kraken2 database
+
+Step 1. Get a kraken2 database
+
+```
+mkdir kraken2_db
+cd kraken2_db
+wget https://genome-idx.s3.amazonaws.com/kraken/k2_standard_08gb_20230605.tar.gz
+tar -zxvf minikraken2_v2_8GB_201904.tgz
+```
+
+Step 2. Set the paramaters accordingly
+
+```
+params.kraken2 = true
+params.kraken2_db = 'kraken2_db'
+```
+
+## Other useful nextflow options
+
+- To "resume" a workflow, use `-resume` with the nextflow command
+- To create a report, use `-with-report` with the nextflow command
+- To use nextflow tower, use `-with-tower` with the nextflow command (reports will not be available for download from nextflow tower using this method)
