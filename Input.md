@@ -47,36 +47,51 @@ params.fastas = <path to directory with fasta files>
 
 More information about adjusting parameters can be found on the [Params](https://github.com/UPHL-BioNGS/Cecret/wiki/Params) page of this wiki.
 
-## Default directories
+## Example directories for input
 
-There are some default directories that Cecret will automatically look for when finding input fastq files. 
 
 For paired-end fastq files
 ```
 directory
-└── reads
-     └── *fastq.gz
+└── *fastq.gz
 ```
+
+The command would look similar to
+```
+nextflow run UPHL-BioNGS/Cecret -profile docker --reads directory
+```
+
 
 For single-end fastq files
 ```
 directory
-└── single_reads
-     └── *fastq.gz
+└── *fastq.gz
+```
+
+The command would look similar to
+```
+nextflow run UPHL-BioNGS/Cecret -profile docker --single_reads directory
 ```
 
 
 For nanopore fastq files
 ```
 directory
-└── nanopore
-     └── *fastq.gz
+└── *fastq.gz
+```
+
+The command would look similar to
+```
+nextflow run UPHL-BioNGS/Cecret -profile docker --nanopore directory
 ```
 
 For fasta files
 ```
 directory
-└── fastas
-     └── *fasta
+└── *fasta
 ```
 
+The command would look similar to
+```
+nextflow run UPHL-BioNGS/Cecret -profile docker --fastas directory
+```
