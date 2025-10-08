@@ -1291,6 +1291,8 @@ There are two main files that summarize the information from this workflow. One 
 ### Summary csv file
 There are summary files for each run found at `cecret/cecret_results.csv` and `cecret/cecret_results.txt`. These two files are exactly the same except for the delimiter used to separate the columns.
 
+The [QC](https://github.com/UPHL-BioNGS/Cecret/wiki/qc) wiki page explains the headers found in this file.
+
 An example file run with the default values for some SARS-CoV-2 fastq files SRR13957125, SRR13957170, and SRR13957177 are below.
 
 |sample_id               |sample                  |pangolin_lineage|nextclade_clade|vadr_p/f|fasta_line     |fastqc_raw_reads_1|fastqc_raw_reads_2|num_N  |num_total|seqyclean_PairsKept|seqyclean_Perc_Kept|num_pos_100X|aci_num_failed_amplicons|insert_size_after_trimming|ivar_num_variants_identified|bcftools_variants_identified|samtools_meandepth_after_trimming|samtools_per_1X_coverage_after_trimming|vadr_model|vadr_alerts|nextclade_clade_who|nextclade_qc_overallscore|nextclade_qc_overallstatus|pangolin_conflict|pangolin_ambiguity_score|pangolin_scorpio_call |pangolin_scorpio_support|pangolin_scorpio_conflict|pangolin_scorpio_notes                                                   |pangolin_version|pangolin_pangolin_version|pangolin_scorpio_version|pangolin_constellation_version|pangolin_is_designated|pangolin_qc_status|pangolin_qc_notes    |pangolin_note                 |pangocollapse_lineage|pangocollapse_Lineage_full|pangocollapse_Lineage_expanded|pangocollapse_Lineage_family|freyja_summarized                |Cecret version|seqyclean                                |bwa                        |ivar                     |ivar consensus    |
