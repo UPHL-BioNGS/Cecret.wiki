@@ -50,7 +50,7 @@ More information about adjusting parameters can be found on the [Params](https:/
 ## Example directories for input
 
 
-For paired-end fastq files
+### For paired-end fastq files
 ```
 directory
 └── *fastq.gz
@@ -62,7 +62,7 @@ nextflow run UPHL-BioNGS/Cecret -profile docker --reads directory
 ```
 
 
-For single-end fastq files
+### For single-end fastq files
 ```
 directory
 └── *fastq.gz
@@ -74,7 +74,7 @@ nextflow run UPHL-BioNGS/Cecret -profile docker --single_reads directory
 ```
 
 
-For nanopore fastq files
+### For nanopore fastq files
 ```
 directory
 └── *fastq.gz
@@ -85,7 +85,7 @@ The command would look similar to
 nextflow run UPHL-BioNGS/Cecret -profile docker --nanopore directory
 ```
 
-For fasta files
+### For fasta files
 ```
 directory
 └── *fasta
