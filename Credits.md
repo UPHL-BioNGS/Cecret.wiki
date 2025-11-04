@@ -19,7 +19,7 @@ Cecret is a nextflow workflow that strings together a variety of tools, and woul
 - [freyja](https://github.com/andersen-lab/Freyja) - for multiple SARS-CoV-2 lineage classifications
 - [heatcluster](https://github.com/DrB-S/heatcluster) - for visualization of SNP matrix
 - [igv-reports](https://github.com/igvteam/igv-reports) for variant visualization
-- [iqtree2](http://www.iqtree.org/) - for phylogenetic tree generation (optional, relatedness must be set to "true")
+- [iqtree](http://www.iqtree.org/) - for phylogenetic tree generation (optional, relatedness must be set to "true")
 - [ivar](https://andersen-lab.github.io/ivar/html/manualpage.html) - calling variants and creating a consensus fasta; optional primer trimmer
 - [kraken2](https://ccb.jhu.edu/software/kraken2/) - for read classification
 - [mafft](https://mafft.cbrc.jp/alignment/software/) - for multiple sequence alignment (optional, relatedness must be set to "true")
