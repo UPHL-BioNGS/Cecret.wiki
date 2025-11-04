@@ -253,12 +253,12 @@ cecret/
 ├── heatcluster
 │   ├── heatcluster.png
 │   └── sorted_matrix.csv
-├── iqtree2
-│   ├── iqtree2.iqtree
-│   ├── iqtree2.log
-│   ├── iqtree2.mldist
-│   ├── iqtree2.treefile
-│   └── iqtree2.treefile.nwk
+├── iqtree
+│   ├── iqtree.iqtree
+│   ├── iqtree.log
+│   ├── iqtree.mldist
+│   ├── iqtree.treefile
+│   └── iqtree.treefile.nwk
 ├── ivar_consensus
 │   ├── ERR5181310.consensus.fa
 │   ├── ERR5181310.consensus.qual.txt
