@@ -449,11 +449,11 @@ Important files:
 
 An individual file looks more like the following:
 ```
-summarized      [('Other', 0.9999999968413253)]
-lineages        MEASLES-D9 MEASLES-H1
-abundances      0.79692605 0.20307394
-resid   214.51679168207156
-coverage        91.39927016484208
+summarized      [('Other', 0.9997279990362518)]
+lineages        MEASLESgenome-D8
+abundances      0.99972800
+resid   79.77972736234932
+coverage        99.6099156914559
 ```
 - The kraken2 report for each input sample found at `cecret/kraken2/*_kraken2_report.txt`. These files are useful in determining how many of the reads are of the expected organism. Cecret allows different ways to input KRAKEN_2 databases, and users should be aware this will impact the observed percentages of reads.
 - The multiqc file is found at `cecret/multiqc/multiqc_report.html`. This file contains useful graphs summarizing the information obtained in the workflow.
