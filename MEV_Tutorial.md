@@ -69,7 +69,8 @@ nextflow run UPHL-BioNGS/Cecret \
     -profile docker,mev \
     --reference_genome reference.fasta \
     --primer_bed primer.bed \
-    --sample_sheet sample_sheet.csv
+    --sample_sheet sample_sheet.csv \
+    -c codespaces.config
 ```
 
 This should produce a screen like this
@@ -161,6 +162,8 @@ process {
 ```
 
 These params are mostly for third-party tools (meaning the developers of Cecret do not also maintain VADR, NEXTCLADE, FREYJA, etc.) and are generally functional at the time of any workflow updates. These params, however, can get out of sync of these tools and may cause the workflow to break. Please [submit an issue](https://github.com/UPHL-BioNGS/Cecret/issues) and provide as much detail as possible as to what error was observed.
+
+Note : codespaces.config is a file found in the nf-codespaces repository. It reduces the amount of resources allocated for each process so that it runs in the github codespaces environment. This file is not required when running elsewhere.
 
 ### Providing Errors for Issues
 
