@@ -12,7 +12,9 @@ Click the Codespaces tab below or go to https://codespaces.new/erinyoung/nf-code
 
 This workflow will run outside of Github Codespaces on local or cloud resources, but it is difficult to generate a tutorial that covers each and every option. This workflow is similar to other nextflow workflows in that all is needed is nextflow and some sort of container manager (i.e. docker).
 
-<img width="1041" height="729" alt="Screenshot 2025-12-16 145830" src="https://github.com/user-attachments/assets/1f59dbe2-2d89-4dfe-a16c-d1b870f7e6ae" />
+
+<img width="1003" height="727" alt="Screenshot 2026-01-26 151945" src="https://github.com/user-attachments/assets/7570a3de-25e6-4d7e-b85d-b46c7ec9e5b4" />
+
 
 The user will need to use their respective github account to use github codespaces.
 
