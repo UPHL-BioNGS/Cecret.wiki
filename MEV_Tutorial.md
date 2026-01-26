@@ -6,15 +6,17 @@ Goal: Generate a consensus sequence for Measles sample SRR35554603 using the Pan
 
 ## Step 1: Launch the Environment
 
-Click the Codespaces tab.
+Click the Codespaces tab below or go to https://codespaces.new/erinyoung/nf-codespace to launch a computational environment.
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/UPHL-BioNGS/Cecret)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/erinyoung/nf-codespace)
 
-This workflow will actually run outside of Github Codespaces. This workflow is similar to other workflows in that all is needed is nextflow and some sort of container manager (i.e. docker).
+This workflow will run outside of Github Codespaces on local or cloud resources, but it is difficult to generate a tutorial that covers each and every option. This workflow is similar to other nextflow workflows in that all is needed is nextflow and some sort of container manager (i.e. docker).
 
 <img width="1041" height="729" alt="Screenshot 2025-12-16 145830" src="https://github.com/user-attachments/assets/1f59dbe2-2d89-4dfe-a16c-d1b870f7e6ae" />
 
-Select Create codespace on master with the 4 core machine type.
+The user will need to use their respective github account to use github codespaces.
+
+Select "Create codespace" on master with the 4 core machine type. This will run fine using the free tier of resources.
 
 Wait for the terminal (the command prompt at the bottom) to appear.
 
@@ -40,7 +42,7 @@ wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR355/003/SRR35554603/SRR35554603_2.fas
 
 ## Step 4: Create a Sample Sheet
 
-Technically, Cecret does not need a sample sheet, but nextflow can have issues pairing files together so we recommend it.
+Technically, Cecret does not need a sample sheet, but nextflow can have issues pairing files together a sample sheet is recommend.
 
 ```bash
 echo -e "sample,fastq_1,fastq_2\nSRR35554603,SRR35554603_1.fastq.gz,SRR35554603_2.fastq.gz" > sample_sheet.csv
@@ -52,7 +54,7 @@ fastq_1 : the foward fastq file
 fastq_2 : the reverse fastq file
 
 The above command should have generated a file like this which can be used as input.
-```
+```bash
 $ head sample_sheet.csv 
 sample,fastq_1,fastq_2
 SRR35554603,SRR35554603_1.fastq.gz,SRR35554603_2.fastq.gz
@@ -65,8 +67,8 @@ Cecret allows more inputs than just paired-end Illumina FASTQ files. See https:/
 ```bash
 nextflow run UPHL-BioNGS/Cecret \
     -profile docker,mev \
-    --reference_genome "reference.fasta" \
-    --primer_bed "primer.bed" \
+    --reference_genome reference.fasta \
+    --primer_bed primer.bed \
     --sample_sheet sample_sheet.csv
 ```
 
@@ -252,9 +254,6 @@ cecret/
 │   ├── SRR35554603_2_fastqc.html
 │   ├── SRR35554603_2_fastqc.zip
 │   └── SRR35554603_fastq_name.csv
-├── freyja
-│   ├── SRR35554603_depths.tsv
-│   └── SRR35554603_variants.tsv
 ├── ivar_consensus
 │   ├── SRR35554603.consensus.fa
 │   └── SRR35554603.consensus.qual.txt
@@ -429,7 +428,6 @@ cecret/
     ├── vadr.vadr.std.cls.tblout
     └── vadr.vadr.std.cls.tblout.sort
 
-33 directories, 167 files
 ```
 
 
@@ -438,14 +436,21 @@ cecret/
 Important files: 
 - The consensus files are found in `cecret/consensus`. These FASTA files can be uploaded to nextclade, used in a phylogenetic analysis, or any other analysis that uses a FASTA file as input. These are named "`${sample}.consensus.fa`", where sample was a first value of the "sample" column in the sample sheet.
 - The nextclade files are found in `cecret/nextclade` and provide detailed information about identified clade (i.e. D8) and quality metrics.
-- The vadr files are normally found in `cecret/vadr`. Unfortunately, VADR requires more than 16G of RAM for MeV sequences and it is unlikely these files can be found if running in github codespaces. VADR is useful in submitting FASTA files via BANKIT to NCBI, specifically the multifasta file `cecret/vadr/vadr.vadr.pass.fa` and corresponding annotation file `cecret/vadr/vadr.vadr.pass.tbl`.
+- The vadr files are normally found in `cecret/vadr`. Unfortunately, VADR requires more than 16G of RAM for MeV sequences, and it is unlikely these files can be found if running in github codespaces. VADR is useful in submitting FASTA files via BANKIT to NCBI, specifically the multifasta file `cecret/vadr/vadr.vadr.pass.fa` and corresponding annotation file `cecret/vadr/vadr.vadr.pass.tbl`.
 - The multiqc file is found at `cecret/multiqc/multiqc_report.html`. This file contains useful graphs summarizing the information obtained in the workflow.
 - The summary file is found at `cecret/cecret_results.csv` and should contain key results for each analysis the files went through.
 
 ### Step 6.1 : Results for Wastewater Samples
 
 Important files:
-- The aggregated FREYJA files are likely to be more useful than the summary file for abundances. This is because FREYJA's aggregated output is set to 'other'. See https://andersen-lab.github.io/Freyja/src/wiki/freyja-measles.html for more examples.
+
+- The kraken2 report for each input sample found at `cecret/kraken2/*_kraken2_report.txt`. These files are useful in determining how many of the reads are of the expected organism. Cecret allows different ways to input KRAKEN_2 databases, and users should be aware this will impact the observed percentages of reads.
+- The multiqc file is found at `cecret/multiqc/multiqc_report.html`. This file contains useful graphs summarizing the information obtained in the workflow.
+- The summary file is found at `cecret/cecret_results.csv` and should contain key results for each analysis the files went through.
+
+- The output of Freyja is not currently part of the Cecret workflow (but will likely be included in a future release).
+
+Freyja can be run on the bam files found in the `aligned` subdirectory.
 
 An individual file looks more like the following:
 ```
@@ -455,8 +460,5 @@ abundances      0.99972800
 resid   79.77972736234932
 coverage        99.6099156914559
 ```
-- The kraken2 report for each input sample found at `cecret/kraken2/*_kraken2_report.txt`. These files are useful in determining how many of the reads are of the expected organism. Cecret allows different ways to input KRAKEN_2 databases, and users should be aware this will impact the observed percentages of reads.
-- The multiqc file is found at `cecret/multiqc/multiqc_report.html`. This file contains useful graphs summarizing the information obtained in the workflow.
-- The summary file is found at `cecret/cecret_results.csv` and should contain key results for each analysis the files went through.
 
 More information can be found at https://github.com/UPHL-BioNGS/Cecret/wiki/Output
