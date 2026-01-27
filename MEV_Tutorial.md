@@ -6,30 +6,44 @@ Goal: Generate a consensus sequence for Measles sample SRR35554603 using the Pan
 
 ## Step 1: Launch the Environment
 
-Click the Codespaces tab below or go to https://codespaces.new/erinyoung/nf-codespace to launch a computational environment.
+For the purpose of this tutorial, I have created https://codespaces.new/erinyoung/nf-codespace. 
+
+The `erinyoung/nf-codespace` repository must be forked for all non-erinyoung users (inconvenient, but true).
+
+[![Fork erinyoung/nf-codespace](https://img.shields.io/badge/Fork-Repository-blue?style=for-the-badge)](https://github.com/erinyoung/nf-codespace/fork)
+
+Afterwards, this forked Github repository can be used as a base for a Github Codespace.
+
+Click the Codespaces tab below or go to https://codespaces.new/<your-username>/nf-codespace to launch a computational environment.
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/erinyoung/nf-codespace)
 
-This workflow will run outside of Github Codespaces on local or cloud resources, but it is difficult to generate a tutorial that covers each and every option. This workflow is similar to other nextflow workflows in that all is needed is nextflow and some sort of container manager (i.e. docker).
+This workflow will run outside of Github Codespaces on local or cloud resources, but it is difficult to generate a tutorial that covers each and every option. This workflow is similar to other Nextflow workflows in that all is needed is Nextflow and some sort of container manager (i.e. docker).
 
 
 <img width="1003" height="727" alt="Screenshot 2026-01-26 151945" src="https://github.com/user-attachments/assets/7570a3de-25e6-4d7e-b85d-b46c7ec9e5b4" />
 
+Please note that some adjustments must be made for non-erinyoung users:
+1. Replace `erinyoung/nf-codespace` with the forked repository. This often means replacing `erinyoung` with the user's name.
+2. Adjust the machine type to 4 cores in the Codespaces configuration panel.
+3. Select "Create codespace". 
 
-The user will need to use their respective github account to use github codespaces.
+This will run fine using the free-tier of resources.
 
-Select "Create codespace" on master with the 4 core machine type. This will run fine using the free tier of resources.
+Wait for the terminal (the command prompt at the bottom) to appear. Nextflow should be installed in the codespace environment, and users are encouraged to ensure Nextflow is installed before moving on.
 
-Wait for the terminal (the command prompt at the bottom) to appear.
+```bash
+nextflow -v
+```
 
 ## Step 2: Download Reference Files
 
-Cecret requires reference files. These include a FASTA file to map and align reads to as well as a BEDFILE with primers to use to trim primers away.
+Cecret requires reference files. These include a FASTA file to map and align reads to as well as a BED file with primers to use to trim primers away.
 
 ```bash
-# getting the reference fasta
+# getting the reference FASTA
 wget https://raw.githubusercontent.com/quick-lab/primerschemes/refs/heads/main/primerschemes/pan-measles/1000/v1.0.0/reference.fasta
-# getting the bedfile for measles amplicon scheme v1.0.0
+# getting the BED file for measles amplicon scheme v1.0.0
 wget https://raw.githubusercontent.com/quick-lab/primerschemes/refs/heads/main/primerschemes/pan-measles/1000/v1.0.0/primer.bed
 ```
 
@@ -44,16 +58,16 @@ wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR355/003/SRR35554603/SRR35554603_2.fas
 
 ## Step 4: Create a Sample Sheet
 
-Technically, Cecret does not need a sample sheet, but nextflow can have issues pairing files together a sample sheet is recommend.
+Technically, Cecret does not need a sample sheet, but Nextflow can have issues pairing files together, so a sample sheet is recommended.
 
 ```bash
 echo -e "sample,fastq_1,fastq_2\nSRR35554603,SRR35554603_1.fastq.gz,SRR35554603_2.fastq.gz" > sample_sheet.csv
 ```
 
-The input sample sheet requires three columns with values for
-sample : the id or name that the results will be saved under
-fastq_1 : the foward fastq file
-fastq_2 : the reverse fastq file
+The input sample sheet requires three columns:
+- sample: the ID or name that results will be saved under
+- fastq_1: the forward FASTQ file
+- fastq_2: the reverse FASTQ file
 
 The above command should have generated a file like this which can be used as input.
 ```bash
@@ -135,7 +149,7 @@ Reference Genome : /workspaces/Cecret/reference.fasta
 Primer BedFile : /workspaces/Cecret/primer.bed
 ```
 
-Measles already has a profile in Cecret, but not every organism does.
+Measles already has a dedicated profile in Cecret, but not every organism does.
 
 The measles profile has several params that are already set. These params can be found at https://github.com/UPHL-BioNGS/Cecret/blob/master/conf/mev.config.
 
@@ -163,15 +177,15 @@ process {
 }
 ```
 
-These params are mostly for third-party tools (meaning the developers of Cecret do not also maintain VADR, NEXTCLADE, FREYJA, etc.) and are generally functional at the time of any workflow updates. These params, however, can get out of sync of these tools and may cause the workflow to break. Please [submit an issue](https://github.com/UPHL-BioNGS/Cecret/issues) and provide as much detail as possible as to what error was observed.
+These params are mostly for third-party tools (meaning the developers of Cecret do not also maintain VADR, NEXTCLADE, FREYJA, etc.) and are generally functional at the time of any workflow updates. These params, however, can get out of sync from these tools and may cause the workflow to break. Please [submit an issue](https://github.com/UPHL-BioNGS/Cecret/issues) and provide as much detail as possible as to what error was observed.
 
-Note : codespaces.config is a file found in the nf-codespaces repository. It reduces the amount of resources allocated for each process so that it runs in the github codespaces environment. This file is not required when running elsewhere.
+Note: codespaces.config is a file found in the nf-codespaces repository. It reduces the amount of resources allocated for each process so that it runs in the Github Codespace environment. This file is not required when running elsewhere.
 
 ### Providing Errors for Issues
 
 This workflow uses several third-party tools and will occasionally break. Although this workflow updates weekly, it is very useful to us when we receive informative error messages.
 
-Something like this is very useful! 
+Sharing an error message like the following is very useful:
 
 ```
 ERROR ~ Error executing process > 'CECRET:OTHER:FREYJA (10066017)'
@@ -227,7 +241,7 @@ Tip: when you have fixed the problem you can continue the execution adding the o
 Useful information is also found in .nextflow.log, so it can be helpful to rename that file to nextflow.log.txt and upload it into your error message.
 
 
-## Step 6 : Verify Results
+## Step 6: Verify Results
 
 This workflow can run with wastewater as well as clinical samples. General ideas are provided for each.
 
@@ -436,16 +450,16 @@ cecret/
 ```
 
 
-### Step 6.2 : Results for Clinical Samples
+### Step 6.2: Results for Clinical Samples
 
 Important files: 
 - The consensus files are found in `cecret/consensus`. These FASTA files can be uploaded to nextclade, used in a phylogenetic analysis, or any other analysis that uses a FASTA file as input. These are named "`${sample}.consensus.fa`", where sample was a first value of the "sample" column in the sample sheet.
 - The nextclade files are found in `cecret/nextclade` and provide detailed information about identified clade (i.e. D8) and quality metrics.
-- The vadr files are normally found in `cecret/vadr`. Unfortunately, VADR requires more than 16G of RAM for MeV sequences, and it is unlikely these files can be found if running in github codespaces. VADR is useful in submitting FASTA files via BANKIT to NCBI, specifically the multifasta file `cecret/vadr/vadr.vadr.pass.fa` and corresponding annotation file `cecret/vadr/vadr.vadr.pass.tbl`.
+- The vadr files are normally found in `cecret/vadr`. Unfortunately, VADR requires more than 16G of RAM for MeV sequences, and it is unlikely these files can be found if running in Github Codespace. VADR is useful in submitting FASTA files via BANKIT to NCBI, specifically the MULTIFASTA file `cecret/vadr/vadr.vadr.pass.fa` and corresponding annotation file `cecret/vadr/vadr.vadr.pass.tbl`.
 - The multiqc file is found at `cecret/multiqc/multiqc_report.html`. This file contains useful graphs summarizing the information obtained in the workflow.
 - The summary file is found at `cecret/cecret_results.csv` and should contain key results for each analysis the files went through.
 
-### Step 6.1 : Results for Wastewater Samples
+### Step 6.1: Results for Wastewater Samples
 
 Important files:
 
