@@ -273,7 +273,7 @@ This workflow can run with wastewater as well as clinical samples. General ideas
 - [ ] The workflow completes without error
 - [ ] `cecret/consensus/*fa` exists
 - [ ] `cecret/cecret_results.csv` is populated
-- [ ] `cecret/multiqc/multiqc_report.html` opens
+- [ ] `cecret/multiqc/multiqc_report.html` is present. This file does not render well in GitHub Codespaces, but this file can be downloaded from the Codespace to a local folder by right-clicking on the file and selecting "Download".
 
 
 Although this test set had only one pair of FASTQ files, there were over 100 files generated. Many of these are intermediate files for troubleshooting and for deeper analysis.
