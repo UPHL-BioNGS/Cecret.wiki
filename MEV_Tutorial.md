@@ -33,7 +33,7 @@ Click the Codespaces tab below or go to `https://codespaces.new/<your-username>/
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/erinyoung/nf-codespace)
 
-This workflow will run outside of Github Codespaces on local or cloud resources, but it is difficult to generate a tutorial that covers each and every option. This workflow is similar to other Nextflow workflows in that all is needed is Nextflow and some sort of container manager (i.e. docker).
+This workflow will run outside of Github Codespaces on local or cloud resources, but it is difficult to generate a tutorial that covers each and every option. This workflow is similar to other Nextflow workflows in that all is needed is [Nextflow](https://www.nextflow.io/) and some sort of container manager (i.e. [Docker](https://www.docker.com/)).
 
 
 <img width="1003" height="727" alt="Screenshot 2026-01-26 151945" src="https://github.com/user-attachments/assets/7570a3de-25e6-4d7e-b85d-b46c7ec9e5b4" />
@@ -157,8 +157,6 @@ Not everyone can visit in person, so here is some ASCII art of a mountain lake.
 [-        ] CECRET:QC:FINAL_QC                       -
 [-        ] CECRET:QC:BCFTOOLS                       -
 [-        ] CECRET:OTHER:VADR                        -
-[-        ] CECRET:OTHER:FREYJA_UPDATE               | 0 of 1
-[-        ] CECRET:OTHER:FREYJA                      -
 [-        ] CECRET:OTHER:AGGREGATE                   -
 [-        ] CECRET:OTHER:DATASET                     | 0 of 1
 Plus 3 more processes waiting for tasks…
@@ -169,7 +167,7 @@ Primer BedFile : /workspaces/Cecret/primer.bed
 
 ### Understanding the Measles Virus `mev` profile
 
-Cecret includes a predefined mev profile that configures Nextclade, VADR, and Freyja for measles. These parameters are shown below for reference but do not need to be modified to complete this tutorial. These params can be found at https://github.com/UPHL-BioNGS/Cecret/blob/master/conf/mev.config.
+Cecret includes a predefined mev profile that configures Nextclade and VADR for measles. These parameters are shown below for reference but do not need to be modified to complete this tutorial. These params can be found at https://github.com/UPHL-BioNGS/Cecret/blob/master/conf/mev.config.
 
 ```
 # this sets the subworkflow away from SARS-CoV-2
@@ -415,9 +413,9 @@ Important files:
 - The multiqc file is found at `cecret/multiqc/multiqc_report.html`. This file contains useful graphs summarizing the information obtained in the workflow.
 - The summary file is found at `cecret/cecret_results.csv` and should contain key results for each analysis the files went through.
 
-- The output of Freyja is not currently part of the CECRET workflow (but will likely be included in a future release).
+- The output of [FREYJA](https://github.com/andersen-lab/Freyja) is not currently part of the CECRET workflow (but will likely be included in a future release).
 
-Freyja can be run on the bam files found in the `aligned` subdirectory.
+FREYJA can be run on the bam files found in the `aligned` subdirectory.
 
 An individual file looks more like the following:
 ```
