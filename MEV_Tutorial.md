@@ -1,8 +1,23 @@
-# Tutorial: Testing Measles Sequencing
+# Tutorial: Measles Virus Sequencing
 
-This guide is designed for demonstrating how to use the [Cecret workflow](https://github.com/UPHL-BioNGS/Cecret) with Measles data. 
+This guide provides a step-by-step demonstration of how to use the [CECRET workflow](https://github.com/UPHL-BioNGS/Cecret)
+ to process Measles Virus (MeV) sequencing data. The tutorial is intended for public health laboratories, bioinformatics analysts, and researchers who want to generate high-quality consensus sequences, quality metrics, and downstream analysis files from raw sequencing data.
 
-Goal: Generate a consensus sequence for Measles sample SRR35554603 using the Pan-Measles 1000 primer scheme.
+Specifically, this tutorial will:
+
+- Show how to set up a computational environment using GitHub Codespaces for reproducible analysis.
+
+- Demonstrate how to download and prepare reference files, primer schemes, and test FASTQ datasets.
+
+- Guide the user through creating a sample sheet to organize sequencing files for CECRET.
+
+- Walk through running the workflow using the predefined Measles Virus profile (mev), including mapping, trimming, consensus generation, and QC.
+
+- Highlight the important output files, including consensus FASTA sequences, Nextclade analysis results, VADR annotation files, and MultiQC summaries.
+
+- Provide troubleshooting advice and best practices for reporting errors if any step fails.
+
+By following this guide, users should be able to reproduce a complete Measles Virus sequencing analysis from raw FASTQ files to consensus sequences and quality reports, all in a controlled and reproducible computational environment.
 
 ## Step 1: Launch the Environment
 
@@ -12,9 +27,9 @@ The `erinyoung/nf-codespace` repository must be forked for all non-erinyoung use
 
 [![Fork erinyoung/nf-codespace](https://img.shields.io/badge/Fork-Repository-blue?style=for-the-badge)](https://github.com/erinyoung/nf-codespace/fork)
 
-Afterwards, this forked Github repository can be used as a base for a Github Codespace.
+Afterwards, this forked GitHub repository can be used as a base in GitHub Codespaces.
 
-Click the Codespaces tab below or go to https://codespaces.new/<your-username>/nf-codespace to launch a computational environment.
+Click the Codespaces tab below or go to `https://codespaces.new/<your-username>/nf-codespace` to launch a computational environment.
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/erinyoung/nf-codespace)
 
@@ -30,7 +45,7 @@ Please note that some adjustments must be made for non-erinyoung users:
 
 This will run fine using the free-tier of resources.
 
-Wait for the terminal (the command prompt at the bottom) to appear. Nextflow should be installed in the codespace environment, and users are encouraged to ensure Nextflow is installed before moving on.
+Wait for the terminal (the command prompt at the bottom) to appear. Nextflow should be installed in the GitHub Codespaces environment, and users are encouraged to ensure Nextflow is installed before moving on.
 
 ```bash
 nextflow -v
@@ -38,12 +53,12 @@ nextflow -v
 
 ## Step 2: Download Reference Files
 
-Cecret requires reference files. These include a FASTA file to map and align reads to as well as a BED file with primers to use to trim primers away.
+CECRET requires reference files. These include a FASTA file to map and align reads to as well as a BED file with primers to use to trim primers away.
 
 ```bash
 # getting the reference FASTA
 wget https://raw.githubusercontent.com/quick-lab/primerschemes/refs/heads/main/primerschemes/pan-measles/1000/v1.0.0/reference.fasta
-# getting the BED file for measles amplicon scheme v1.0.0
+# getting the BED file for Measles Virus amplicon scheme v1.0.0
 wget https://raw.githubusercontent.com/quick-lab/primerschemes/refs/heads/main/primerschemes/pan-measles/1000/v1.0.0/primer.bed
 ```
 
@@ -58,11 +73,13 @@ wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR355/003/SRR35554603/SRR35554603_2.fas
 
 ## Step 4: Create a Sample Sheet
 
-Technically, Cecret does not need a sample sheet, but Nextflow can have issues pairing files together, so a sample sheet is recommended.
+Technically, CECRET does not need a sample sheet, but Nextflow can have issues pairing files together, so a sample sheet is recommended.
 
 ```bash
 echo -e "sample,fastq_1,fastq_2\nSRR35554603,SRR35554603_1.fastq.gz,SRR35554603_2.fastq.gz" > sample_sheet.csv
 ```
+
+### Understanding the Sample Sheet
 
 The input sample sheet requires three columns:
 - sample: the ID or name that results will be saved under
@@ -76,7 +93,7 @@ sample,fastq_1,fastq_2
 SRR35554603,SRR35554603_1.fastq.gz,SRR35554603_2.fastq.gz
 ```
 
-Cecret allows more inputs than just paired-end Illumina FASTQ files. See https://github.com/UPHL-BioNGS/Cecret/wiki/Input#using-a-sample-sheet for more information.
+CECRET allows more inputs than just paired-end Illumina FASTQ files. See https://github.com/UPHL-BioNGS/Cecret/wiki/Input#using-a-sample-sheet for more information.
 
 ## Step 5: Run the workflow
 
@@ -89,7 +106,8 @@ nextflow run UPHL-BioNGS/Cecret \
     -c codespaces.config
 ```
 
-This should produce a screen like this
+This should produce an output like the following
+
 ```
 N E X T F L O W   ~  version 25.10.2
 
@@ -149,9 +167,9 @@ Reference Genome : /workspaces/Cecret/reference.fasta
 Primer BedFile : /workspaces/Cecret/primer.bed
 ```
 
-Measles already has a dedicated profile in Cecret, but not every organism does.
+### Understanding the Measles Virus `mev` profile
 
-The measles profile has several params that are already set. These params can be found at https://github.com/UPHL-BioNGS/Cecret/blob/master/conf/mev.config.
+Cecret includes a predefined mev profile that configures Nextclade, VADR, and Freyja for measles. These parameters are shown below for reference but do not need to be modified to complete this tutorial. These params can be found at https://github.com/UPHL-BioNGS/Cecret/blob/master/conf/mev.config.
 
 ```
 # this sets the subworkflow away from SARS-CoV-2
@@ -177,15 +195,19 @@ process {
 }
 ```
 
-These params are mostly for third-party tools (meaning the developers of Cecret do not also maintain VADR, NEXTCLADE, FREYJA, etc.) and are generally functional at the time of any workflow updates. These params, however, can get out of sync from these tools and may cause the workflow to break. Please [submit an issue](https://github.com/UPHL-BioNGS/Cecret/issues) and provide as much detail as possible as to what error was observed.
+These params are mostly for third-party tools (meaning the developers of CECRET do not also maintain VADR, NEXTCLADE, FREYJA, etc.) and are generally functional at the time of any workflow updates. These params, however, can get out of sync from these tools and may cause the workflow to break. Please [submit an issue](https://github.com/UPHL-BioNGS/Cecret/issues) and provide as much detail as possible as to what error was observed.
 
-Note: codespaces.config is a file found in the nf-codespaces repository. It reduces the amount of resources allocated for each process so that it runs in the Github Codespace environment. This file is not required when running elsewhere.
+Note: codespaces.config is a file found in the `nf-codespaces` repository. It reduces the amount of resources allocated for each process so that it runs in the GitHub Codespaces environment. This file is not required when running elsewhere.
 
-### Providing Errors for Issues
+### Organisms without profiles
 
-This workflow uses several third-party tools and will occasionally break. Although this workflow updates weekly, it is very useful to us when we receive informative error messages.
+Measles Virus already has a dedicated profile in CECRET, but not every organism does. A tutorial has been set up walking through such cases in  https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_new_virus
 
-Sharing an error message like the following is very useful:
+### Troubleshooting and Reporting Issues
+
+This workflow uses several third-party tools and will occasionally break. Although this workflow updates and is tested frequently, it is very useful to us when we receive informative error messages from external users.
+
+This is an example error message:
 
 ```
 ERROR ~ Error executing process > 'CECRET:OTHER:FREYJA (10066017)'
@@ -238,14 +260,25 @@ Tip: when you have fixed the problem you can continue the execution adding the o
  -- Check '.nextflow.log' file for details
 ```
 
-Useful information is also found in .nextflow.log, so it can be helpful to rename that file to nextflow.log.txt and upload it into your error message.
+Useful information is also found in .nextflow.log, so it can be helpful to rename that file to nextflow.log.txt, and upload the file into your error message.
 
+#### Before opening an issue checklist
+- [ ] Workflow command used
+- [ ] CECRET version
+- [ ] `.nextflow.log` 
 
 ## Step 6: Verify Results
 
 This workflow can run with wastewater as well as clinical samples. General ideas are provided for each.
 
-Although this test set had only one pair of fastq files, there were over 100 files generated. Many of these are intermediate files for troubleshooting and for deeper analysis.
+### Success Criteria
+- [ ] The workflow completes without error
+- [ ] `cecret/consensus/*fa` exists
+- [ ] `cecret/cecret_results.csv` is populated
+- [ ] `cecret/multiqc/multiqc_report.html` opens
+
+
+Although this test set had only one pair of FASTQ files, there were over 100 files generated. Many of these are intermediate files for troubleshooting and for deeper analysis.
 
 ```
 $ tree cecret/
@@ -287,80 +320,11 @@ cecret/
 │   ├── SRR35554603.useqs_1.fastq.gz
 │   └── SRR35554603.useqs_2.fastq.gz
 ├── logs
-│   ├── CECRET:CONSENSUS:BWA
-│   │   └── SRR35554603.9a94c2dc-0c1b-4bb3-b0ff-0aa72e845fa5.log
-│   ├── CECRET:CONSENSUS:IVAR
-│   │   └── SRR35554603.9a94c2dc-0c1b-4bb3-b0ff-0aa72e845fa5.log
-│   ├── CECRET:CONSENSUS:IVAR_TRIM
-│   │   └── SRR35554603.9a94c2dc-0c1b-4bb3-b0ff-0aa72e845fa5.log
-│   ├── CECRET:CONSENSUS:SEQYCLEAN
-│   │   └── SRR35554603.9a94c2dc-0c1b-4bb3-b0ff-0aa72e845fa5.log
-│   ├── CECRET:CONSENSUS:SORT
-│   │   └── SRR35554603.9a94c2dc-0c1b-4bb3-b0ff-0aa72e845fa5.log
-│   ├── CECRET:MULTIQC
-│   │   └── CECRET:MULTIQC.9a94c2dc-0c1b-4bb3-b0ff-0aa72e845fa5.log
-│   ├── CECRET:OTHER:DATASET
-│   │   └── CECRET:OTHER:DATASET.9a94c2dc-0c1b-4bb3-b0ff-0aa72e845fa5.log
-│   ├── CECRET:OTHER:FREYJA
-│   │   └── SRR35554603.9a94c2dc-0c1b-4bb3-b0ff-0aa72e845fa5.log
-│   ├── CECRET:OTHER:NEXTCLADE
-│   │   └── CECRET:OTHER:NEXTCLADE.9a94c2dc-0c1b-4bb3-b0ff-0aa72e845fa5.log
-│   ├── CECRET:OTHER:VADR
-│   │   └── CECRET:OTHER:VADR.9a94c2dc-0c1b-4bb3-b0ff-0aa72e845fa5.log
-│   ├── CECRET:QC:BCFTOOLS
-│   │   └── SRR35554603.9a94c2dc-0c1b-4bb3-b0ff-0aa72e845fa5.log
-│   ├── CECRET:QC:FASTQC
-│   │   └── SRR35554603.9a94c2dc-0c1b-4bb3-b0ff-0aa72e845fa5.log
-│   ├── CECRET:QC:FINAL_QC
-│   │   └── SRR35554603.final.9a94c2dc-0c1b-4bb3-b0ff-0aa72e845fa5.log
-│   ├── CECRET:QC:INITIAL_QC
-│   │   └── SRR35554603.initial.9a94c2dc-0c1b-4bb3-b0ff-0aa72e845fa5.log
-│   └── CECRET:QC:KRAKEN2
-│       └── SRR35554603.9a94c2dc-0c1b-4bb3-b0ff-0aa72e845fa5.log
+│   └── CECRET:SUBWORKFLOW:PROCESS
+│       └── file.log
 ├── multiqc
 │   ├── multiqc_data
-│   │   ├── fastqc_adapter_content_plot.txt
-│   │   ├── fastqc_overrepresented_sequences_plot.txt
-│   │   ├── fastqc_per_base_n_content_plot.txt
-│   │   ├── fastqc_per_base_sequence_quality_plot.txt
-│   │   ├── fastqc_per_sequence_gc_content_plot_Counts.txt
-│   │   ├── fastqc_per_sequence_gc_content_plot_Percentages.txt
-│   │   ├── fastqc_per_sequence_quality_scores_plot.txt
-│   │   ├── fastqc_sequence_counts_plot.txt
-│   │   ├── fastqc_sequence_duplication_levels_plot.txt
-│   │   ├── fastqc_sequence_length_distribution_plot.txt
-│   │   ├── fastqc-status-check-heatmap.txt
-│   │   ├── fastqc_top_overrepresented_sequences_table.txt
-│   │   ├── kraken-top-n-plot_Class.txt
-│   │   ├── kraken-top-n-plot_Family.txt
-│   │   ├── kraken-top-n-plot_Genus.txt
-│   │   ├── kraken-top-n-plot_Kingdom.txt
-│   │   ├── kraken-top-n-plot_Order.txt
-│   │   ├── kraken-top-n-plot_Phylum.txt
-│   │   ├── kraken-top-n-plot_Species.txt
-│   │   ├── kraken-top-n-plot_Unclassified.txt
-│   │   ├── llms-full.txt
-│   │   ├── multiqc_citations.txt
-│   │   ├── multiqc_data.json
-│   │   ├── multiqc_fastqc.txt
-│   │   ├── multiqc_general_stats.txt
-│   │   ├── multiqc_kraken.txt
-│   │   ├── multiqc.log
-│   │   ├── multiqc_nextclade.txt
-│   │   ├── multiqc.parquet
-│   │   ├── multiqc_samtools_flagstat.txt
-│   │   ├── multiqc_samtools_stats.txt
-│   │   ├── multiqc_seqyclean.txt
-│   │   ├── multiqc_software_versions.txt
-│   │   ├── multiqc_sources.txt
-│   │   ├── nextclade_run_table.txt
-│   │   ├── samtools_alignment_plot.txt
-│   │   ├── samtools-flagstat-pct-table.txt
-│   │   ├── samtools-flagstat-table.txt
-│   │   ├── samtools-stats-dp.txt
-│   │   ├── seqyclean-discarded-reads-plot.txt
-│   │   ├── seqyclean-read-annotation-plot.txt
-│   │   └── seqyclean-summary-plot.txt
+│   │   └── tool-summary-plot.txt
 │   └── multiqc_report.html
 ├── nextclade
 │   ├── combined.fasta
@@ -376,24 +340,8 @@ cecret/
 │   └── nextclade.tsv
 ├── pipeline_info
 │   ├── execution_report_2025-12-16_22-13-31.html
-│   ├── execution_report_2025-12-16_22-14-43.html
-│   ├── execution_report_2025-12-16_22-15-23.html
-│   ├── execution_report_2025-12-16_22-16-47.html
-│   ├── execution_report_2025-12-16_22-34-16.html
 │   ├── execution_timeline_2025-12-16_22-13-31.html
-│   ├── execution_timeline_2025-12-16_22-14-43.html
-│   ├── execution_timeline_2025-12-16_22-15-23.html
-│   ├── execution_timeline_2025-12-16_22-16-47.html
-│   ├── execution_timeline_2025-12-16_22-34-16.html
 │   ├── execution_trace_2025-12-16_22-13-31.txt
-│   ├── execution_trace_2025-12-16_22-14-43.txt
-│   ├── execution_trace_2025-12-16_22-15-23.txt
-│   ├── execution_trace_2025-12-16_22-16-47.txt
-│   ├── execution_trace_2025-12-16_22-34-16.txt
-│   ├── pipeline_dag_2025-12-16_22-13-31.html
-│   ├── pipeline_dag_2025-12-16_22-14-43.html
-│   ├── pipeline_dag_2025-12-16_22-15-23.html
-│   ├── pipeline_dag_2025-12-16_22-16-47.html
 │   └── pipeline_dag_2025-12-16_22-34-16.html
 ├── samtools
 │   ├── final_samtools_coverage_summary.tsv
@@ -455,7 +403,7 @@ cecret/
 Important files: 
 - The consensus files are found in `cecret/consensus`. These FASTA files can be uploaded to nextclade, used in a phylogenetic analysis, or any other analysis that uses a FASTA file as input. These are named "`${sample}.consensus.fa`", where sample was a first value of the "sample" column in the sample sheet.
 - The nextclade files are found in `cecret/nextclade` and provide detailed information about identified clade (i.e. D8) and quality metrics.
-- The vadr files are normally found in `cecret/vadr`. Unfortunately, VADR requires more than 16G of RAM for MeV sequences, and it is unlikely these files can be found if running in Github Codespace. VADR is useful in submitting FASTA files via BANKIT to NCBI, specifically the MULTIFASTA file `cecret/vadr/vadr.vadr.pass.fa` and corresponding annotation file `cecret/vadr/vadr.vadr.pass.tbl`.
+- The vadr files are normally found in `cecret/vadr`. Unfortunately, VADR requires more than 16G of RAM for MeV sequences, and it is unlikely these files can be found if running in GitHub Codespaces. VADR is useful in submitting FASTA files via BANKIT to NCBI, specifically the MULTIFASTA file `cecret/vadr/vadr.vadr.pass.fa` and corresponding annotation file `cecret/vadr/vadr.vadr.pass.tbl`.
 - The multiqc file is found at `cecret/multiqc/multiqc_report.html`. This file contains useful graphs summarizing the information obtained in the workflow.
 - The summary file is found at `cecret/cecret_results.csv` and should contain key results for each analysis the files went through.
 
@@ -467,7 +415,7 @@ Important files:
 - The multiqc file is found at `cecret/multiqc/multiqc_report.html`. This file contains useful graphs summarizing the information obtained in the workflow.
 - The summary file is found at `cecret/cecret_results.csv` and should contain key results for each analysis the files went through.
 
-- The output of Freyja is not currently part of the Cecret workflow (but will likely be included in a future release).
+- The output of Freyja is not currently part of the CECRET workflow (but will likely be included in a future release).
 
 Freyja can be run on the bam files found in the `aligned` subdirectory.
 
