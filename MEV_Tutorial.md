@@ -11,7 +11,7 @@ Specifically, this tutorial will:
 
 - Guide the user through creating a sample sheet to organize sequencing files for CECRET.
 
-- Walk through running the workflow using the predefined Measles Virus profile (mev), including mapping, trimming, consensus generation, and QC.
+- Walk through running the workflow using the predefined Measles Virus profile (`mev`), including mapping, trimming, consensus generation, and QC.
 
 - Highlight the important output files, including consensus FASTA sequences, Nextclade analysis results, VADR annotation files, and MultiQC summaries.
 
@@ -167,7 +167,7 @@ Primer BedFile : /workspaces/Cecret/primer.bed
 
 ### Understanding the Measles Virus `mev` profile
 
-Cecret includes a predefined mev profile that configures Nextclade and VADR for measles. These parameters are shown below for reference but do not need to be modified to complete this tutorial. These params can be found at https://github.com/UPHL-BioNGS/Cecret/blob/master/conf/mev.config.
+CECRET includes a predefined `mev` profile that configures NEXTCLADE and VADR for Measles Virus. These parameters are shown below for reference but do not need to be modified to complete this tutorial. These params can be found at https://github.com/UPHL-BioNGS/Cecret/blob/master/conf/mev.config.
 
 ```
 # this sets the subworkflow away from SARS-CoV-2
