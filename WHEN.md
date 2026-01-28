@@ -89,7 +89,7 @@ A dangerous interpretation error occurs when bioinformaticians confuse **Drop-ou
 * **The Reality:** The virus *has* the gene, but it also has a mutation in the primer that was supposed to catch it. There is not a true deletion in this instance.
 ---
 
-## 6. Glossary
+## 5. Glossary
 * **Antigenic Drift:** Gradual accumulation of mutations (SNPs) over time.
 * **Antigenic Shift:** Sudden, major change due to reassortment of segments (e.g., Influenza).
 * **Seed-and-Extend:** The algorithm used by standard aligners (BWA/Bowtie) which requires a high-fidelity match to start alignment.
