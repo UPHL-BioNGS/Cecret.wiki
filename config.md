@@ -1,31 +1,29 @@
 # Config files
 
-**A FILE THAT THE END USER CAN COPY AND EDIT IS FOUND AT [configs/cecret_config_template.config](configs/cecret_config_template.config)**
-
 ## Using config files
-The **End User** should not have to change the files in the Cecret repository in order to get the analyses that they need. Nextflow has a wonderful system of config files, which are recommended. Please read nextflow's documentation about config files at [https://www.nextflow.io/docs/latest/config.html](https://www.nextflow.io/docs/latest/config.html?highlight=profile#configuration-file)
+The **End User** should not have to change the files in the Cecret repository in order to get the analyses that they need. Nextflow provides a flexible configuration system, which is the recommended way to customize Cecret. Please read nextflow's documentation about config files at [https://www.nextflow.io/docs/latest/config.html](https://www.nextflow.io/docs/latest/config.html?highlight=profile#configuration-file)
 
 The general format of a config file is
 ```
-param.<parameter that needs adjusting> = <what it needs to be adjusted to>
+params.<parameter that needs adjusting> = <what it needs to be adjusted to>
 ```
 
 Then this config file is used with the workflow via the following
-```
+```bash
 nextflow run UPHL-BioNGS/Cecret -c <path to custom config file>
 ```
 
-In theory, the values specified in this config file will be used over the defaults set in the workflow.
+In general, values specified in a custom config file override the default values defined in the workflow.
 
 ## Example usage
 
 In this example case, an end user would like to use this workflow for some amplicon-based library prep of a new virus impacting human health. The end user would need to add in some reference files as well as adjust some of the parameters of the workflow. Their fastq files are already prepared in a sample sheet.
 
 Here's a list of what they want to adjust:
-- reference file
-- gff file
-- amplicon scheme bedfile
-- primer scheme bedfile
+- reference FASTA file
+- GFF file
+- amplicon scheme BED file
+- primer scheme BED file
 - remove duplicates
 - supply a kraken2 database
 - use minimap2 instead of bwa for mapping/alignment
@@ -35,6 +33,7 @@ Here's a list of what they want to adjust:
 Hypothetical config file for this new virus:
 ```
 docker.enabled = true
+// Note: `docker.runOptions` is used here to ensure output files are owned by the invoking user.
 docker.runOptions = "-u \$(id -u):\$(id -g)"
 params.primer_bed = '/Volumes/new_virus/primer_schemes/V9_primer.bed'
 params.amplicon_bed = '/Volumes/new_virus/primer_schemes/V9_amplicon.bed'
@@ -53,7 +52,16 @@ params.aligner = 'minimap2'
 ```
 
 Corresponding usage on the command line
-```
+
+```bash
 nextflow run UPHL-BioNGS/Cecret -c new_virus.config --sample_sheet sample_sheet.csv
+```
+
+## Multiple config files
+
+Multiple config files can be supplied using multiple `-c` flags, allowing users to layer configurations (e.g. base settings + environment-specific settings).
+
+```bash
+nextflow run UPHL-BioNGS/Cecret -c new_virus.config --sample_sheet sample_sheet.csv -c other_settings.config
 ```
 
