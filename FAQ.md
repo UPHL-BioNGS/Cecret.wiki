@@ -6,57 +6,59 @@
 * [Github issue](https://github.com/UPHL-BioNGS/Cecret/issues)
 * Send to someone from UPHL on slack
 
-Be sure to include the command that was used, what config file was used, and what the **nextflow** error was.
+Be sure to include the command that was used, what config file was used, and what the **Nextflow** error was. The `.nextflow.log` file is very helpful in troubleshooting, but needs to be renamed to something like `nextflow.log.txt` to upload into GitHub issues.
 
-## What is the MultiQC report?
-The multiqc report aggregates data across your samples into one file. Open the 'cecret/multiqc/multiqc_report.html' file with your favored browser. There tables and graphs are generated for 'General Statistics', 'Samtools stats', 'Samtools flagstats', 'FastQC', 'iVar', 'SeqyClean', 'Fastp', 'Pangolin', and 'Kraken2'.
+The MultiQC report aggregates results from all samples into one file. Open `cecret/multiqc/multiqc_report.html` in a browser. It contains tables and graphs for:
 
-### Example fastqc graph
+- General Statistics  
+- Samtools stats  
+- Samtools flagstats  
+- FastQC  
+- iVar  
+- SeqyClean  
+- Fastp  
+- Pangolin  
+- Kraken2  
 
-
-### Example kraken2 graph
-
-### Example pangolin graph
+Custom sections are added for additional analyses, including Freyja.
 
 ## What if I want to test the workflow?
 
-In the history of this repository, there actually was an attempt to store fastq files here that the **End User** could use to test out this workflow. This made the repository very large and difficult to download.
-
-There are several test profiles. These download fastq files from the ENA to use in the workflow. This does not always work due to local internet connectivity issues, but may work fine for everyone else.
-```
+Test profiles download FASTQ files from ENA.
+```bash
 nextflow run UPHL-BioNGS/Cecret -profile {docker or singularity},test
 ```
 
-Another great resources is [SARS-CoV-2 datasets](https://github.com/CDCgov/datasets-sars-cov-2), an effort of the CDC to provide a benchmark dataset for validating bioinformatic workflows. Fastq files from the [nonviovoc](https://github.com/CDCgov/datasets-sars-cov-2/blob/master/datasets/sars-cov-2-nonvoivoc.tsv), [voivoc](https://github.com/CDCgov/datasets-sars-cov-2/blob/master/datasets/sars-cov-2-voivoc.tsv), and [failed](https://github.com/CDCgov/datasets-sars-cov-2/blob/master/datasets/sars-cov-2-failedQC.tsv) projects were downloaded from the SRA and put through this workflow and tested locally before releasing a new version.
+Another resource is the CDC SARS-CoV-2 datasets for benchmarking:  
 
-The expected amount of time to run this workflow with 250 G RAM and 48 CPUs, 'params.maxcpus = 8', and 'params.medcpus = 4' is ~42 minutes. This corresponded with 25.8 CPU hours.
+- Non-VoIVoC: https://github.com/CDCgov/datasets-sars-cov-2/blob/master/datasets/sars-cov-2-nonvoivoc.tsv  
+- VoIVoC: https://github.com/CDCgov/datasets-sars-cov-2/blob/master/datasets/sars-cov-2-voivoc.tsv  
+- Failed QC: https://github.com/CDCgov/datasets-sars-cov-2/blob/master/datasets/sars-cov-2-failedQC.tsv  
+
+Expected run time: ~42 minutes using 250 GB RAM, 48 CPUs, with `params.maxcpus = 8` and `params.medcpus = 4`. Total CPU time: ~25.8 CPU hours.
+
 
 ## What if I just want to annotate some SARS-CoV-2 fastas with pangolin, freyja, nextclade and vadr?
 ```
-# for a collection of fastas
+# for a collection of FASTA files
 nextflow run UPHL-BioNGS/Cecret -profile singularity --fastas <directory with fastas>
 
-# for a collection of fastas and multifastas
+# for a collection of FASTA and MULTIFASTA files
 nextflow run UPHL-BioNGS/Cecret -profile singularity --fastas <directory with fastas> --multifastas <directory with multifastas>
 ```
 
-## How do I compare a bunch of sequences? How do I create a phylogenetic tree?
+## How do I compare sequences or create a phylogenetic tree?
 
-The **End User** can run mafft, snpdists, and iqtree on a collection of fastas as well with
-```
-nextflow run UPHL-BioNGS/Cecret -profile singularity --relatedness true --fastas <directory with fastas> --multifastas <directory with multifastas>
-```
-
-The **End User** can have paired-end, singled-end, and fastas that can all be put together into one analysis.
-```
-nextflow run UPHL-BioNGS/Cecret -profile singularity --relatedness true --fastas <directory with fastas> --multifastas <directory with multifastas> --reads <directory with paire-end reads> --single_reads <directory with single-end reads>
+```bash
+# for FASTAs and multifastas
+nextflow run UPHL-BioNGS/Cecret -profile singularity --relatedness true --fastas <directory> --multifastas <directory>  
+# for paired-end FASTQ files, single-end FASTQ files, and FASTAs
+nextflow run UPHL-BioNGS/Cecret -profile singularity --relatedness true --fastas <directory> --multifastas <directory> --reads <directory> --single_reads <directory>
 ```
 
 ## Is there a way to determine if certain amplicons are failing?
 
-There are two ways to do this.
-
-#### With ACI :
+### With ACI
 
 ACI is disabled by default because of how long it takes to run, it can be enabled by setting `params.aci` to `true`.
 
@@ -64,14 +66,20 @@ ACI is disabled by default because of how long it takes to run, it can be enable
 nextflow run UPHL-BioNGS/Cecret <everything else that would normally be run> --aci 
 ```
 
-`cecret/aci` has two files : amplicon_depth.csv and amplicon_depth.png. There is a row for each sample in 'amplicon_depth.csv', and a column for each primer in the amplicon bedfile. The values contained within are reads that only map to the region specified in the amplicon bedfile and excludes reads that do not. A boxplot of these values is visualized in amplicon_depth.png.
+ACI is disabled by default. Enable with `params.aci = true`.  
+Output is in `cecret/aci`:
 
-![alt text](images/amplicon_depth.png)
+- amplicon_depth.csv: rows = samples, columns = primers, values = reads mapping to amplicon  
+- amplicon_depth.png: boxplot visualization  
 
-#### With samtools ampliconstats :
-`cecret/samtools_ampliconstats` has a file for each sample.
+### With samtools ampliconstats
 
-Row number 126 (FDEPTH) has a column for each amplicon (also without a header). To get this row for all of the samples, `grep` the keyword "FDEPTH" from each sample.
+`cecret/samtools_ampliconstats` contains one file per sample.  
+Row 126 (`FDEPTH`) has a column per amplicon. Combine all samples with:
+
+grep "^FDEPTH" cecret/samtools_ampliconstats/* > samtools_ampliconstats_all.tsv  
+
+Corresponding images are in `cecret/samtools_plot_ampliconstats`.
 
 ```
 grep "^FDEPTH" cecret/samtools_ampliconstats/* > samtools_ampliconstats_all.tsv
@@ -79,12 +87,14 @@ grep "^FDEPTH" cecret/samtools_ampliconstats/* > samtools_ampliconstats_all.tsv
 
 There are corresponding images in `cecret/samtools_plot_ampliconstats` for each sample.
 
-### Sample samtools plot ampliconstats depth graph
-![alt text](images/example-combined-depth.png)
+## What is the difference between `params.amplicon_bed` and `params.primer_bed`?
 
-### What is the difference between `params.amplicon_bed` and `params.primer_bed`?
+- `primer_bed`: coordinates for each **primer**  
+- `amplicon_bed`: coordinates for each **intended amplicon**  
 
-The primer bedfile is the file with the start and stop of each **primer** sequence.
+For custom primers, provide your own primer BED file.
+
+The primer BED file is the file with the start and stop of each **primer** sequence.
 
 ```
 $ head configs/artic_V3_nCoV-2019.primer.bed
@@ -99,7 +109,7 @@ MN908947.3	1312	1337	nCoV-2019_4_RIGHT	nCoV-2019_2	-
 MN908947.3	1242	1264	nCoV-2019_5_LEFT	nCoV-2019_1	+
 MN908947.3	1623	1651	nCoV-2019_5_RIGHT	nCoV-2019_1	-
 ```
-The amplicon bedfile is the file with the start and stop of each intended **amplicon**.
+The amplicon BED file is the file with the start and stop of each intended **amplicon**.
 ```
 $ head configs/artic_V3_nCoV-2019.insert.bed <==
 MN908947.3	54	385	1	1	+
@@ -113,18 +123,22 @@ MN908947.3	2205	2568	8	2	+
 MN908947.3	2529	2880	9	1	+
 MN908947.3	2850	3183	10	2	+
 ```
-Due to the many varieties of primer bedfiles, it is best if the **End User** supplied this file for custom primer sequences.
+Due to the many varieties of primer BED files, it is best if the **End User** supplied this file for custom primer sequences.
 
 ## What if I am using an amplicon-based library that is not SARS-CoV-2?
 
 First of all, this is a great thing! [Let us know](https://github.com/UPHL-BioNGS/Cecret/issues) if tools specific for your organism should be added to this workflow. There are already options for 'mpx' and 'other' species.
 
-In a config file, change the following relevant parameters:
-```
-params.reference_genome
-params.primer_bed
-params.species = 'other'
-```
+Change the following in your config:
+
+- `params.reference_genome`  
+- `params.primer_bed`  
+- `params.species = 'other'`  
+
+Then run the workflow normally.
+
+Some examples have been created for these kinds of scenarios that are listed at https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorials
+
 ## How do I fix the "paired reads have different names" error?
 
 This error is from bwa. It looks something like this.
@@ -212,7 +226,7 @@ repair.sh in1=broken1.fq in2=broken2.fq out1=fixed1.fq out2=fixed2.fq outs=singl
 Then the `fixed` files can be used as input.
 
 
-This is generally due to how the fastq files were created. We have found it to be an uncommon occurrence, but if this if this is something normal, please [submit an issue](https://github.com/UPHL-BioNGS/Cecret/issues) and we'll add this step by defaul.
+This is generally due to how the FASTQ files were created.
 
 Alternatively, switching to using minimap2 instead of bwa will bypass this. 
 
@@ -220,13 +234,13 @@ Alternatively, switching to using minimap2 instead of bwa will bypass this.
 nextflow run UPHL-BioNGS/Cecret <normal flags and params> --aligner minimap2
 ```
 
-## What if I need to filter out human reads or I only want reads that map to my reference?
+## What if I need to filter out human reads, or I only want reads that map to my reference?
 
 Although not perfect, if `'params.filter = true'`, then only the reads that were mapped to the reference are returned. This _should_ eliminate all human contamination (as long as human is not part of the supplied reference) and all "problematic" incidental findings.
 
-## This workflow has too many bells and whistles. I really only care about generating a consensus fasta. How do I get rid of all the extras?
+## I only want a consensus FASTA. How do I remove all extras?
 
-Change the parameters in a config file and set most of them to false.
+Set optional outputs to false in a config file:
 
 ```
 params.species = 'none'
@@ -249,16 +263,40 @@ And, yes, this means I added some bells and whistles so the **End User** could t
 
 ## Can I get images of my SNPs and indels?
 
-Yes! by setting igv-reports to true.
+Yes, set `params.igv_reports = true`.
 
 ## Where did the SAM files go?
 
-Never fear, they are still in nextflow's work directory if the **End User** really needs them. They are no longer included in `publishDir` because of size issues. The BAM files are still included in `publishDir`, and most analyses for SAM files can be done with BAM files.
+SAM files remain in the Nextflow work directory. Only BAM files are published due to size.
 
 ## Where did the *err files go?
 
 Personally, we liked having `stderr` saved to a file because some of the tools using in this workflow print to `stderr` instead of `stdout`. We have found, however, that this puts all the error text into a file, which a lot of new-to-nextflow users had a hard time finding. It was easier to assist and troubleshoot with **End Users** when `stderr` was printed normally.
 
-## What is in the works to get added to 'Cecret'?
+## How do I resume a failed workflow?
 
-Currently `Cecret` is not under active development. It is still maintained, but no new features are currently in the works.
+Use the `-resume` flag:  
+```bash
+nextflow run UPHL-BioNGS/Cecret <flags> -resume
+```
+
+## Can I use a custom reference genome?
+
+Set `params.reference_genome` to your genome FASTA. Update `params.species` and `params.primer_bed` if needed.
+
+## What happens if Nextflow reports missing parameters?
+
+Check your `nextflow.config` and any profile-specific config files. Some parameters are required depending on the chosen profile.
+
+## How can I troubleshoot multi-sample failures?
+
+Check `{params.outdir}/pipeline_info/`:
+
+- timeline-*.html: process timelines  
+- report-*.html: commands and resource usage  
+- trace-*.txt: full execution trace
+
+## Future development of Cecret
+
+Cecret is actively maintained to ensure stability and support, but no new features are being added at this time. Our current focus is on building tutorials, example datasets, and guidance to help users run the workflow effectively.
+
