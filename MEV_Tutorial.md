@@ -260,7 +260,7 @@ Tip: when you have fixed the problem you can continue the execution adding the o
 
 Useful information is also found in .nextflow.log, so it can be helpful to rename that file to nextflow.log.txt, and upload the file into your error message.
 
-#### Before opening an issue checklist
+#### Checklist of items to include in an issue
 - [ ] Workflow command used
 - [ ] CECRET version
 - [ ] `.nextflow.log` 
