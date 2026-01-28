@@ -39,6 +39,7 @@ Another resource is the CDC SARS-CoV-2 datasets for benchmarking:
 
 Expected run time: ~42 minutes using 250 GB RAM, 48 CPUs, with `params.maxcpus = 8` and `params.medcpus = 4`. Total CPU time: ~25.8 CPU hours.
 
+A list of tutorials can be found at https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorials
 
 ## What if I just want to annotate some SARS-CoV-2 fastas with pangolin, freyja, nextclade and vadr?
 ```
