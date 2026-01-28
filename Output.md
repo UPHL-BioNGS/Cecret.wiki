@@ -1300,6 +1300,7 @@ Two main summary files consolidate workflow results:
 
 - CSV file: cecret/cecret_results.csv
 - MultiQC report: cecret/multiqc/multiqc_report.html
+- Consensus FASTA: cecret/consensus/.
 > If using a custom output directory, set params.outdir.
 
 
