@@ -1,9 +1,12 @@
-# Output or results
+# Output and Results
 
-Cecret produces a lot of files. Most of these files are in the format of `{params.outdir}/{process}/{resultant files from that process}`.
+Cecret produces many output files, generally organized as:
 
+`{params.outdir}/{process}/{resultant files from that process}`
 
-## Tree of summary files
+---
+
+## Summary of Output Structure
 <details>
    <summary>Final File Tree after running cecret.nf</summary>
 
@@ -1285,11 +1288,35 @@ cecret/
 </details>
 
 
+---
+
 ## Final files
 There are two main files that summarize the information from this workflow. One is a csv file with the key result from each process, and one is the multiqc report. The default location for these files is `cecret/cecret_results.csv` and `cecret/multiqc/multiqc_report.html`. If using an alternative destination, set `params.outdir` to your preferred destination (see: instructions on how to adjust parameters [on the command line](https://github.com/UPHL-BioNGS/Cecret/wiki/Params#changing-params-on-the-command-line) or with a [config file](https://github.com/UPHL-BioNGS/Cecret/wiki/config)).
 
+
+## Key Result Files
+
+Two main summary files consolidate workflow results:
+
+- CSV file: cecret/cecret_results.csv
+- MultiQC report: cecret/multiqc/multiqc_report.html
+> If using a custom output directory, set params.outdir.
+
+
 ### Summary csv file
 There are summary files for each run found at `cecret/cecret_results.csv` and `cecret/cecret_results.txt`. These two files are exactly the same except for the delimiter used to separate the columns.
+
+The CSV includes key metrics from each process:
+
+- QC status (vadr, nextclade)
+- Consensus info (fasta_line)
+- Read stats (fastqc, seqyclean)
+- Variant counts (ivar, bcftools)
+- Lineage assignment (pangolin, freyja)
+
+Two formats exist: .csv (comma-separated) and .txt (tab-separated).
+Refer to the [QC wiki page](https://github.com/UPHL-BioNGS/Cecret/wiki/qc) for column definitions.
+
 
 The [QC](https://github.com/UPHL-BioNGS/Cecret/wiki/qc) wiki page explains the headers found in this file.
 
@@ -1303,33 +1330,42 @@ An example file run with the default values for some SARS-CoV-2 fastq files SRR1
 
 ### MultiQC report
 
-The multiqc report aggregates data across your samples into one file. Open the 'cecret/multiqc/multiqc_report.html' file with your favored browser. There tables and graphs are generated for 'General Statistics', 'Samtools stats', 'Samtools flagstats', 'FastQC', 'SeqyClean', 'Fastp', 'Pangolin', and 'Kraken2'. There are also added custom sections for many additional analysis including Freyja.
+Aggregates results across all samples into a single HTML file. Includes:
 
-#### Example fastqc graphs
+- FastQC
+- SeqyClean / Fastp
+- Samtools stats & flagstats
+- Pangolin & Freyja summaries
+- Kraken2 results
+- Custom graphs for various analyses
+
+Example visualizations:
+
+- FastQC per-base quality and sequence counts
 
 ![fastqc_per_base_sequence_quality_plot](https://github.com/user-attachments/assets/74f3859f-e5d6-49d0-b794-5786db5e4e57)
 ![fastqc_sequence_counts_plot](https://github.com/user-attachments/assets/deb73f20-fa46-40fd-b4a8-d327dea1b54a)
 
 
-#### Example kraken2 graph
+- Kraken2 taxonomic summary
 <img src="https://github.com/UPHL-BioNGS/Cecret/blob/f20399ac5f575a4b896a4f28ee40ad5d88c39517/images/multiqc_kraken2.png" width="500"/>
 
-#### Example pangolin graph
+- Pangolin lineage distribution
 
 <img width="2027" alt="Screenshot 2025-06-24 at 11 23 45 AM" src="https://github.com/user-attachments/assets/760a3c93-9859-4bbb-97e1-d81e029953d4" />
 
 
-## Nextflow output
+## Nextflow Workflow Reports
 
-Nextflow will also produce files. These files are more about the resources that the system used than about analysis of the data. They are found in `{params.outdir}/pipeline_info/`.
+Nextflow generates runtime and resource reports in:
 
-### nf-*-reports.tsv
+`{params.outdir}/pipeline_info/`
 
-If using [Nextflow Tower](https://cloud.tower.nf/) or [Seqera Platform](https://cloud.tower.nf/), these are the files that appear in the [reports section](https://docs.seqera.io/platform/23.3.0/reports/overview) of the UI. 
+- nf-*-reports.tsv: Execution summaries, useful if using Nextflow Tower/Seqera.
+- report-*-*.html: Workflow execution details, commands, and directories.
+- timeline-*-*.html: Visual timeline of processes in the workflow.
 
-Currently, the summary file for the workflow (cecret_results.*) and the multiqc report (multiqc_report.html) are included. More may be added once UPHL gains access to this resource.
-
-### report-\*-\*.html
+Example:
 
 This is a report of the workflow that may be useful in determining computational resource use. This includes the command that was used, the directories and other storage locations that were used, and information about the processes being run.
 
@@ -1337,12 +1373,12 @@ This is a report of the workflow that may be useful in determining computational
 
 <img src="https://github.com/UPHL-BioNGS/Cecret/blob/f20399ac5f575a4b896a4f28ee40ad5d88c39517/images/Screen%20Shot%202023-12-26%20at%2012.42.42%20PM.png" width="500"/>
 
-### timeline-\*-\*.html
-
-Visually shows the timeline for each process given the computational environment.
-
 <img src="https://github.com/UPHL-BioNGS/Cecret/blob/master/images/Screen%20Shot%202023-12-26%20at%2012.43.56%20PM.png" width="500"/>
 
-### work
+## Work Directory
 
-A directory for all the temporary files used in the analysis. Users can generally delete this directory when the workflow is complete because 1) it generally is not needed if everything is run successfully and 2) because it is **VERY** large. Users will not be able to use `nextflow -resume` if this directory is deleted.
+Temporary files used during analysis are stored in the work/ directory.
+
+- Can be deleted after a successful run.
+- Deleting it prevents nextflow -resume.
+- This directory can be very large.
