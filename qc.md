@@ -9,7 +9,7 @@ The quality of a sequencing run is very important. As such, many values are reco
 - `aci_num_failed_amplicons` uses the amplicon file to give a rough estimate as to which primer pairs are not getting enough coverage (less = better).
 - `samtools_num_failed_amplicons` uses the primer file to detect primer pairs and estimates coverages based on this (less = better).
 
-More imformation on evaluating amplicon/primer failure can be found in the [FAQ](https://github.com/UPHL-BioNGS/Cecret#is-there-a-way-to-determine-if-certain-amplicons-are-failing) under the question 'Is there a way to determine if certain amplicons are failing?'
+More imformation on evaluating amplicon/primer failure can be found in the [FAQ](https://github.com/UPHL-BioNGS/Cecret/wiki/FAQ#is-there-a-way-to-determine-if-certain-amplicons-are-failing) under the question 'Is there a way to determine if certain amplicons are failing?'
 
 Kraken2 is optional for this workflow, but can provide additional quality assessment metrics:
 - `top_organism` is the most common organism identified in the reads.
