@@ -8,6 +8,8 @@
 
 Be sure to include the command that was used, what config file was used, and what the **Nextflow** error was. The `.nextflow.log` file is very helpful in troubleshooting, but needs to be renamed to something like `nextflow.log.txt` to upload into GitHub issues.
 
+## What is the MultiQC report?
+
 The MultiQC report aggregates results from all samples into one file. Open `cecret/multiqc/multiqc_report.html` in a browser. It contains tables and graphs for:
 
 - General Statistics  
