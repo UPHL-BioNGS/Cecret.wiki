@@ -8,11 +8,11 @@ They are found on separate pages.
 * [SARS-CoV-2 analysis with a custom kraken2 database](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_kraken2/)
 * [SARS-CoV-2 wastewater sequencing](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_2)
 * [Using Cecret with the `mev` profile for Measles Virus](https://github.com/UPHL-BioNGS/Cecret/wiki/MEV_Tutorial)
+* [Using this workflow with a novel virus](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_new_virus)
 
 To be added:
  - phylogenetics
  - nanopore
  - organism with nextclade options
- - novel virus (transporting people back to 2020)
 
 Please [submit an issue](https://github.com/UPHL-BioNGS/Cecret/issues) if these stop working of if there is a use-case that would benefit from a detailed walkthrough.
