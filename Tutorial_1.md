@@ -72,7 +72,7 @@ nextflow run UPHL-BioNGS/Cecret -profile docker --reads reads -c codespaces.conf
 
 Note: codespaces.config is a file found in the `nf-codespaces` repository. It reduces the amount of resources allocated for each process so that it runs in the GitHub Codespaces environment. This file is not required when running elsewhere.
 
-### Using a sample sheet isntead
+### Using a sample sheet instead
 Of note, it is normally recommended to use a sample sheet when using paired-end nextflow reads. A sample sheet can be used instead by first creating the sample sheet.
 
 ```bash
