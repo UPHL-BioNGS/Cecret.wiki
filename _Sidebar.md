@@ -16,9 +16,6 @@
 - [Examples](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorials)
   - [Default settings with SARS-CoV-2](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1)
   - [SARS-CoV-2 wastewater](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_2)
-  - [SAS-CoV-2 phylogenetic analysis](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_3)
-  - [2022 MPOX](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_4)
-  - [Ebola](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_5)
   - [Measles virus](https://github.com/UPHL-BioNGS/Cecret/wiki/MEV_Tutorial)
 
 - [Deciding if Cecret is a good workflow](https://github.com/UPHL-BioNGS/Cecret/wiki/WHEN)
