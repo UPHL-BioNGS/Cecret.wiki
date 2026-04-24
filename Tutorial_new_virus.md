@@ -1,8 +1,8 @@
 # New virus tutorial
 
-`Cecret` is meant to be flexible. In early 2020, there needed to be a workflow where a primer bedfile existed and a reference existed, but everything else was still lagging behind.
+`CECRET` is meant to be flexible. In early 2020, there needed to be a workflow where a primer BED file existed and a reference existed, but everything else was still lagging behind. This means that this virus was not present in any KRAKEN2 databases, but consensus files needed to be generated so that the community could develop tools to monitor and understand this incoming threat.
 
-For the purpose of this tutorial, assume that vampirism has suddenly emerged. A reference genome and primer scheme exist for the causative virus, but no additional containerized tools for lineage determination or other analyses are available. The following steps outline the process for analyzing viral samples.
+For the purpose of this tutorial, assume that vampirism has suddenly emerged and is caused by a virus. A reference genome and primer scheme exist for the causative virus, but no additional containerized tools for lineage determination or other analyses are available. The following steps outline the process for analyzing viral samples.
 
 Steps in this tutorial:
 - [Downloading some sample fastq files](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_new_virus#step-1-downloading-some-sample-fastq-files)
@@ -12,25 +12,41 @@ Steps in this tutorial:
   - [The summary file](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_new_virus#the-summary-file)
   - [The consensus sequences](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_new_virus#the-consensus-fasta-sequences)
 
-## Step 1. Downloading some sample fastq files
 
-This step is going to create a directory called `reads`, enter that directory, and then download 6 test files for 3 test samples.
+
+## Step 1: Launch the Environment
+
+For the purpose of this tutorial, I have created https://codespaces.new/erinyoung/nf-codespace. 
+
+The `erinyoung/nf-codespace` repository must be forked for all non-erinyoung users (inconvenient, but true).
+
+[![Fork erinyoung/nf-codespace](https://img.shields.io/badge/Fork-Repository-blue?style=for-the-badge)](https://github.com/erinyoung/nf-codespace/fork)
+
+Afterwards, this forked GitHub repository can be used as a base in GitHub Codespaces.
+
+Click the Codespaces tab below or go to `https://codespaces.new/<your-username>/nf-codespace` to launch a computational environment.
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/erinyoung/nf-codespace)
+
+This workflow will run outside of Github Codespaces on local or cloud resources, but it is difficult to generate a tutorial that covers each and every option. This workflow is similar to other Nextflow workflows in that all is needed is [Nextflow](https://www.nextflow.io/) and some sort of container manager (i.e. [Docker](https://www.docker.com/)).
+
+
+<img width="1003" height="727" alt="Screenshot 2026-01-26 151945" src="https://github.com/user-attachments/assets/7570a3de-25e6-4d7e-b85d-b46c7ec9e5b4" />
+
+Please note that some adjustments must be made for non-erinyoung users:
+1. Replace `erinyoung/nf-codespace` with the forked repository. This often means replacing `erinyoung` with the user's name.
+2. Adjust the machine type to 4 cores in the Codespaces configuration panel.
+3. Select "Create codespace". 
+
+This will run fine using the free-tier of resources.
+
+Wait for the terminal (the command prompt at the bottom) to appear. Nextflow should be installed in the GitHub Codespaces environment, and users are encouraged to ensure Nextflow is installed before moving on.
 
 ```bash
-mkdir reads
-cd reads
-wget -q https://github.com/erinyoung/cecret_test_data/raw/refs/heads/main/data/vampirism/test1_R1.fastq.gz
-wget -q https://github.com/erinyoung/cecret_test_data/raw/refs/heads/main/data/vampirism/test1_R2.fastq.gz
-wget -q https://github.com/erinyoung/cecret_test_data/raw/refs/heads/main/data/vampirism/test2_R1.fastq.gz
-wget -q https://github.com/erinyoung/cecret_test_data/raw/refs/heads/main/data/vampirism/test2_R2.fastq.gz
-wget -q https://github.com/erinyoung/cecret_test_data/raw/refs/heads/main/data/vampirism/test3_R1.fastq.gz
-wget -q https://github.com/erinyoung/cecret_test_data/raw/refs/heads/main/data/vampirism/test3_R2.fastq.gz
-cd ../
+nextflow -v
 ```
 
-These reads or files are paired-end, meaning there are two files for every one sample. This is the typical case for most sequencing projects.
-
-## Step 2. Download the reference files
+## Step 2: Download Reference Files
 
 ```bash
 # the reference sequence
@@ -41,7 +57,7 @@ wget https://github.com/erinyoung/cecret_test_data/raw/refs/heads/main/data/vamp
 
 ### The reference file
 
-`Cecret` only allows the use of one reference file. This is a fasta file for the entire genome that you are hoping to align to.
+`Cecret` only allows the use of one reference file. This is a fasta file for the entire genome of this novel virus.
 
 This is the head of that file
 ```
@@ -56,11 +72,11 @@ CTTAGTAGAAGTTGAAAAAGGCGTTTTGCCTCAACTTGAACAGCCCTATGTGTTCATCAAACGTTCGGAT
 GCTCGAACTGCACCTCATGGTCATGTTATGGTTGAGCTGGTAGCAGAACTCGAAGGCATTCAGTACGGTC
 GTAGTGGTGAGACACTTGGTGTCCTTGTCCCTCATGTGGGCGAAATACCAGTGGCTTACCGCAAGGTTCT
 ```
-Please note that the header of this sequence is `>NOCTIS_REF`, which will need to coincide with any bedfiles.
+Please note that the header of this sequence is `>NOCTIS_REF`, which will need to coincide with any primer BED files.
 
 ### The primer schema
 
-The primer bedfile looks like this
+The primer BED file looks like this
 ```
 NOCTIS_REF	47	78	NOCTIS_SANGUIS_400_1_LEFT_1	1	+
 NOCTIS_REF	419	447	NOCTIS_SANGUIS_400_1_RIGHT_1	1	-
@@ -84,16 +100,129 @@ NOCTIS_REF	2854	2880	NOCTIS_SANGUIS_400_10_LEFT_0	2	+
 NOCTIS_REF	3233	3254	NOCTIS_SANGUIS_400_10_RIGHT_0	2	-
 ```
 
-Note that the first column matches the name of the reference, which is `NOCTIS_REF`. The second column indicates where that primer starts in the reference, and the third column is where it ends. The fourth column is the name of that primer. Some of the tools in this workflow require the `LEFT` and `RIGHT` text strings to be present, so I recommend adjusting any bedfile accordingly.
+Note that the first column matches the name of the reference, which is `NOCTIS_REF`. The second column indicates where that primer starts in the reference, and the third column is where it ends. The fourth column is the name of that primer. Some of the tools in this workflow require the `LEFT` and `RIGHT` text strings to be present, so I recommend adjusting any BED file accordingly.
 
-More information about bedfiles can be found here : ()[]
+## Step 3: Download Test Files
+
+This step is going to create a directory called `reads`, enter that directory, and then download 6 test files for 3 test samples.
+
+```bash
+mkdir reads
+cd reads
+wget -q https://github.com/erinyoung/cecret_test_data/raw/refs/heads/main/data/vampirism/test1_R1.fastq.gz
+wget -q https://github.com/erinyoung/cecret_test_data/raw/refs/heads/main/data/vampirism/test1_R2.fastq.gz
+wget -q https://github.com/erinyoung/cecret_test_data/raw/refs/heads/main/data/vampirism/test2_R1.fastq.gz
+wget -q https://github.com/erinyoung/cecret_test_data/raw/refs/heads/main/data/vampirism/test2_R2.fastq.gz
+wget -q https://github.com/erinyoung/cecret_test_data/raw/refs/heads/main/data/vampirism/test3_R1.fastq.gz
+wget -q https://github.com/erinyoung/cecret_test_data/raw/refs/heads/main/data/vampirism/test3_R2.fastq.gz
+cd ../
+```
+
+These reads or files are paired-end, meaning there are two files for every one sample. This is the typical case for most sequencing projects.
 
 
 ## Step 4. Start the workflow
 
 ```bash
-nextflow run UPHL-BioNGS/Cecret -profile docker --reads reads --reference_genome reference.fasta --primer_bed primer.bed --species other
+nextflow run UPHL-BioNGS/Cecret -profile docker --reads reads --reference_genome reference.fasta --primer_bed primer.bed --species other -c codespaces.config
 ```
+
+Note: codespaces.config is a file found in the `nf-codespaces` repository. It reduces the amount of resources allocated for each process so that it runs in the GitHub Codespaces environment. This file is not required when running elsewhere
+
+Running this command should start producing output like the following
+```
+
+ N E X T F L O W   ~  version 25.10.4
+
+NOTE: Your local project version looks outdated - a different revision is available in the remote repository [6fbe127e9d]
+Launching `https://github.com/UPHL-BioNGS/Cecret` [peaceful_yalow] DSL2 - revision: ec4505ca26 [master]
+
+Input/output options
+  reads            : reads
+  sra_accessions   : []
+  genome_accessions: []
+  species          : other
+
+Reference files
+  reference_genome : reference.fasta
+  primer_bed       : primer.bed
+
+Toggles
+  artic            : true
+  artic_filter     : true
+
+Process Adjustments
+  vadr_options     : --split --glsearch -s -r --nomisc --lowsim5seq 6 --lowsim3seq 6 --alt_fail lowscore,insertnn,deletinn
+  vadr_trim_options: --minlen 50 --maxlen 30000
+
+Core Nextflow options
+  revision         : master
+  runName          : peaceful_yalow
+  containerEngine  : docker
+  launchDir        : /workspaces/nf-codespace
+  workDir          : /workspaces/nf-codespace/work
+  projectDir       : /home/codespace/.nextflow/assets/UPHL-BioNGS/Cecret
+  userName         : codespace
+  profile          : docker
+  configFiles      : 
+
+!! Only displaying parameters that differ from the pipeline defaults !!
+------------------------------------------------------
+
+    =============================================================================
+     ____ _____ ____ ____  _____ _____ 
+    / ___| ____/ ___|  _ \| ____|_   _|
+   | |   |  _|| |   | |_) |  _|   | |  
+   | |___| |__| |___|  _ <| |___  | |  
+    \____|_____\____|_| \_\_____| |_|  
+    =============================================================================
+    Version: v3.72.26090
+    
+    Currently using the Cecret workflow for use with corresponding reference genome.
+    
+    Author: Erin Young
+    email: eriny@utah.gov
+    
+    Cecret is named after a real lake!
+    Visit https://www.alltrails.com/trail/us/utah/cecret-lake-trail to learn more.
+    Not everyone can visit in person, so here is some ASCII art of a mountain lake.
+     
+     
+                 /\
+                /  \      /\        /\
+               /    \    /  \      /  \  /\
+              /      \  /    \    /    \/  \
+       /\    /   /\   \/      \  /      \   \
+      /  \  /   /  \           \/        \   \
+     /    \/   /    \    ~~~~~~~~         \   \
+    /         /      \   ~~~~~~~~~~~      /\   \
+                ~~~~~~~~   ~~~~~~~~~~    /  \   \
+       ~~~~~~~~~~~~~~~~     ~~~~~~~~    /    \   \
+      ~~~~~~~~~~~~~~~~       ~~~~~~    /      \   \
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        ~~~~~~~~      ~~~~~~~~~~~~     ~~~~~~~~~~
+         ~~~~~~~~~~~~   ~~~~~~~~~~ ~~~~~~~~  ~~~~
+     
+    
+
+------------------------------------------------------
+Initializing Sample Input Files
+------------------------------------------------------
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+┃ param                             ┃ value                            
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+┃ outdir                            ┃ cecret
+┃ sample_sheet                      ┃ None
+┃ reads                             ┃ reads
+┃ single_reads                      ┃ None
+┃ fastas                            ┃ None
+┃ multifastas                       ┃ None
+┃ nanopore                          ┃ None
+┃ sra_accessions                    ┃ None
+┃ genome_accessions                 ┃ None
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
+
 
 ## Step 5. Look through the results
 
@@ -104,13 +233,11 @@ A summary file can be found at `cecret/cecret_results.csv`.
 
 Basically it looks like this:
 ```
-sample_id,sample,fasta_line,fastqc_raw_reads_1,fastqc_raw_reads_2,num_N,num_total,seqyclean_PairsKept,seqyclean_Perc_Kept,num_pos_100X,insert_size_after_trimming,bcftools_variants_identified,samtools_meandepth_after_trimming,samtools_per_1X_coverage_after_trimming,Cecret version,seqyclean,bwa,ivar,ivar consensus
-test1,test1,test1,5764.0,5764.0,0,3222,5681.0,98.56,3222,138.2,6,373.412,97.6364,v3.26.25063,1.10.09_(2018-10-16),0.7.18-r1243-dirty,1.4.3,1.4.3
-test2,test2,test2,5726.0,5726.0,76,3298,5637.0,98.4457,3222,140.3,8,372.162,99.9091,v3.26.25063,1.10.09_(2018-10-16),0.7.18-r1243-dirty,1.4.3,1.4.3
-test3,test3,test3,2989.0,2989.0,1097,3213,2958.0,98.9629,2116,178.1,10,222.273,95.8485,v3.26.25063,1.10.09_(2018-10-16),0.7.18-r1243-dirty,1.4.3,1.4.3
+sample_id,sample,fasta_line,fastqc_raw_reads_1,fastqc_raw_reads_2,num_N,num_total,seqyclean_PairsKept,seqyclean_Perc_Kept,top_organism,percent_reads_top_organism,%_human_reads,num_pos_100X,insert_size_after_trimming,bcftools_variants_identified,samtools_meandepth_after_trimming,samtools_per_1X_coverage_after_trimming,Cecret version
+test1,test1,test1,5764.0,5764.0,0,3222,5681.0,98.56,Betacoronavirus pandemicum,99.88,0,3222,138.2,6,373.412,97.6364,v3.72.26090
+test2,test2,test2,5726.0,5726.0,76,3298,5637.0,98.4457,Betacoronavirus pandemicum,99.89,0,3222,140.3,8,372.162,99.9091,v3.72.26090
+test3,test3,test3,2989.0,2989.0,1097,3213,2958.0,98.9629,Betacoronavirus pandemicum,99.76,0,2116,178.2,10,222.273,95.8485,v3.72.26090
 ```
-
-Although it might be easier to see a rendered version of the csv at [this link](https://github.com/erinyoung/cecret_test_data/blob/main/data/vampirism/cecret_results.csv).
 
 Explanation of columns:
 - sample_id : the sample id for the sample which is often parsed from 'sample'
@@ -167,8 +294,12 @@ These fasta files have unique headers, so files can be combined into a multifast
 cat cecret/consensus/* > combined.fasta
 ```
 
-There are more features to this workflow
-- [list of other tutorials]()
+### The BAM files
 
+If these are wastewater samples, then the BAM files are likely more useful. These are located at `cecret/aligned` regardless of what value was used for `params.aligner`.
 
-Side note: I kept trying to find real samples to do this with, but then I kept finding datasets in nextclade, so I ended up having to create my own by butchering some SARS-CoV-2 data.
+## Side note
+
+I kept trying to find real samples to do this with, but then I kept finding datasets in NextClade, so I ended up having to create my own by butchering some SARS-CoV-2 data.
+
+I would like to point out, however, that this workflow is well prepared to combat Vampires, Zombies, or any other supernatural beings as long as there is a viral cause (or some other organism with a small, stable genome), a reference fasta file, and an amplicon BED file.
