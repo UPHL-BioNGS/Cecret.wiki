@@ -17,6 +17,7 @@
   - [Default settings with SARS-CoV-2](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1)
   - [SARS-CoV-2 wastewater](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_2)
   - [Measles virus](https://github.com/UPHL-BioNGS/Cecret/wiki/MEV_Tutorial)
+  - [Novel virus](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_new_virus)
 
 - [Deciding if Cecret is a good workflow](https://github.com/UPHL-BioNGS/Cecret/wiki/WHEN)
 - [How to create a primer scheme](https://github.com/UPHL-BioNGS/Cecret/wiki/Creating)
