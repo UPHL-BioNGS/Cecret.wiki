@@ -2,6 +2,9 @@
 
 The original use-case for running `Cecret` was for SARS-CoV-2 consensus creation and lineage determination, and this remains the default purpose for this workflow.
 
+This guide provides a step-by-step demonstration of how to use the [CECRET workflow](https://github.com/UPHL-BioNGS/Cecret)
+ to process SARS-CoV-2 sequencing data. The tutorial is intended for public health laboratories, bioinformatics analysts, and researchers who want to generate high-quality consensus sequences, quality metrics, and downstream analysis files from raw sequencing data.
+
 Steps in this tutorial:
 - [Downloading some sample fastq files](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1#step-1-downloading-some-sample-fastq-files)
 - [Start the workflow](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1#step-2-start-the-workflow)
@@ -9,7 +12,39 @@ Steps in this tutorial:
   - [The summary file](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1#the-summary-file)
   - [The consensus sequences](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1#the-consensus-fasta-sequences)
 
-## Step 1. Downloading some sample fastq files
+## Step 1: Launch the Environment
+
+For the purpose of this tutorial, I have created https://codespaces.new/erinyoung/nf-codespace. 
+
+The `erinyoung/nf-codespace` repository must be forked for all non-erinyoung users (inconvenient, but true).
+
+[![Fork erinyoung/nf-codespace](https://img.shields.io/badge/Fork-Repository-blue?style=for-the-badge)](https://github.com/erinyoung/nf-codespace/fork)
+
+Afterwards, this forked GitHub repository can be used as a base in GitHub Codespaces.
+
+Click the Codespaces tab below or go to `https://codespaces.new/<your-username>/nf-codespace` to launch a computational environment.
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/erinyoung/nf-codespace)
+
+This workflow will run outside of Github Codespaces on local or cloud resources, but it is difficult to generate a tutorial that covers each and every option. This workflow is similar to other Nextflow workflows in that all is needed is [Nextflow](https://www.nextflow.io/) and some sort of container manager (i.e. [Docker](https://www.docker.com/)).
+
+
+<img width="1003" height="727" alt="Screenshot 2026-01-26 151945" src="https://github.com/user-attachments/assets/7570a3de-25e6-4d7e-b85d-b46c7ec9e5b4" />
+
+Please note that some adjustments must be made for non-erinyoung users:
+1. Replace `erinyoung/nf-codespace` with the forked repository. This often means replacing `erinyoung` with the user's name.
+2. Adjust the machine type to 4 cores in the Codespaces configuration panel.
+3. Select "Create codespace". 
+
+This will run fine using the free-tier of resources.
+
+Wait for the terminal (the command prompt at the bottom) to appear. Nextflow should be installed in the GitHub Codespaces environment, and users are encouraged to ensure Nextflow is installed before moving on.
+
+```bash
+nextflow -v
+```
+
+## Step 2. Downloading some sample fastq files
 
 This step is going to create a directory called `reads`, enter that directory, and then download 6 test files for 3 test samples.
 
@@ -29,10 +64,112 @@ These reads or files are paired-end, meaning there are two files for every one s
 
 These reads were subsampled from samples SRR32571082, SRR32571051, and SRR32571045, which were created using [Illumina COVIDSeq Artic v5.3.2 primers](https://github.com/artic-network/primer-schemes/tree/master/nCoV-2019/V5.3.2).
 
-## Step 2. Start the workflow
+## Step 3. Start the workflow
 
 ```bash
-nextflow run UPHL-BioNGS/Cecret -profile docker --reads reads
+nextflow run UPHL-BioNGS/Cecret -profile docker --reads reads -c codespaces.config
+```
+
+Note: codespaces.config is a file found in the `nf-codespaces` repository. It reduces the amount of resources allocated for each process so that it runs in the GitHub Codespaces environment. This file is not required when running elsewhere.
+
+### Using a sample sheet isntead
+Of note, it is normally recommended to use a sample sheet when using paired-end nextflow reads. A sample sheet can be used instead by first creating the sample sheet.
+
+```bash
+echo "sample,fastq_1,fastq_2" > sample_sheet.csv
+echo "test1,reads/test1_1.fastq.gz,reads/test1_2.fastq.gz" >> sample_sheet.csv
+echo "test2,reads/test2_1.fastq.gz,reads/test2_2.fastq.gz" >> sample_sheet.csv
+echo "test3,reads/test3_1.fastq.gz,reads/test3_2.fastq.gz" >> sample_sheet.csv
+```
+
+The input sample sheet requires three columns:
+- sample: the ID or name that results will be saved under
+- fastq_1: the forward FASTQ file
+- fastq_2: the reverse FASTQ file
+
+```bash
+nextflow run UPHL-BioNGS/Cecret \
+    -profile docker \
+    --sample_sheet sample_sheet.csv \
+    -c codespaces.config
+```
+
+Note: codespaces.config is a file found in the `nf-codespaces` repository. It reduces the amount of resources allocated for each process so that it runs in the GitHub Codespaces environment. This file is not required when running elsewhere.
+
+### What it looks like
+
+Regardless of what method was tried, the initial output should look something like the following
+
+```
+ N E X T F L O W   ~  version 25.10.4
+
+Pulling UPHL-BioNGS/Cecret ...
+ downloaded from https://github.com/UPHL-BioNGS/Cecret.git
+Downloading plugin nf-schema@2.1.1
+Launching `https://github.com/UPHL-BioNGS/Cecret` [awesome_knuth] DSL2 - revision: ec4505ca26 [master]
+
+Input/output options
+  reads            : reads
+  sra_accessions   : []
+  genome_accessions: []
+
+Toggles
+  artic            : true
+  artic_filter     : true
+
+Process Adjustments
+  vadr_options     : --split --glsearch -s -r --nomisc --lowsim5seq 6 --lowsim3seq 6 --alt_fail lowscore,insertnn,deletinn
+  vadr_trim_options: --minlen 50 --maxlen 30000
+
+Core Nextflow options
+  revision         : master
+  runName          : awesome_knuth
+  containerEngine  : docker
+  launchDir        : /workspaces/nf-codespace
+  workDir          : /workspaces/nf-codespace/work
+  projectDir       : /home/codespace/.nextflow/assets/UPHL-BioNGS/Cecret
+  userName         : codespace
+  profile          : docker
+  configFiles      : 
+
+!! Only displaying parameters that differ from the pipeline defaults !!
+------------------------------------------------------
+
+    =============================================================================
+     ____ _____ ____ ____  _____ _____ 
+    / ___| ____/ ___|  _ \| ____|_   _|
+   | |   |  _|| |   | |_) |  _|   | |  
+   | |___| |__| |___|  _ <| |___  | |  
+    \____|_____\____|_| \_\_____| |_|  
+    =============================================================================
+    Version: v3.72.26090
+    
+    Currently using the Cecret workflow for use with corresponding reference genome.
+    
+    Author: Erin Young
+    email: eriny@utah.gov
+    
+    Cecret is named after a real lake!
+    Visit https://www.alltrails.com/trail/us/utah/cecret-lake-trail to learn more.
+    Not everyone can visit in person, so here is some ASCII art of a mountain lake.
+     
+     
+                 /\
+                /  \      /\        /\
+               /    \    /  \      /  \  /\
+              /      \  /    \    /    \/  \
+       /\    /   /\   \/      \  /      \   \
+      /  \  /   /  \           \/        \   \
+     /    \/   /    \    ~~~~~~~~         \   \
+    /         /      \   ~~~~~~~~~~~      /\   \
+                ~~~~~~~~   ~~~~~~~~~~    /  \   \
+       ~~~~~~~~~~~~~~~~     ~~~~~~~~    /    \   \
+      ~~~~~~~~~~~~~~~~       ~~~~~~    /      \   \
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        ~~~~~~~~      ~~~~~~~~~~~~     ~~~~~~~~~~
+         ~~~~~~~~~~~~   ~~~~~~~~~~ ~~~~~~~~  ~~~~
+     
+    
 ```
 
 ## Step 3. Look through the results
@@ -115,14 +252,6 @@ These fasta files have unique headers, so files can be combined into a multifast
 ```bash
 cat cecret/consensus/* > combined.fasta
 ```
-
-There are more features to this workflow
-- [using a kraken2 database](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_kraken2)
-- [using a sample sheet]()
-- [using a different primer set]()
-- [determining relatedness]()
-- [using wastewater samples]()
-- [list of other tutorials](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorials#tutorials)
 
 
 
