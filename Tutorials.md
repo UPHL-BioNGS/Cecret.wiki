@@ -4,11 +4,15 @@ Sometimes using a new took with a lot of options can be daunting. To assist peop
 
 They are found on separate pages.
 
+* [Default settings with SARS-CoV-2](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1)
+* [SARS-CoV-2 analysis with a custom kraken2 database](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_kraken2/)
+* [SARS-CoV-2 wastewater sequencing](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_2)
+* [Using Cecret with the `mev` profile for Measles Virus](https://github.com/UPHL-BioNGS/Cecret/wiki/MEV_Tutorial)
 
-1. [Default settings with SARS-CoV-2](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_1)
-2. [SARS-CoV-2 wastewater](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_2)
-3. [SAS-CoV-2 phylogenetic analysis](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_3)
-4. [mpox](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_4)
-5. [Ebola](https://github.com/UPHL-BioNGS/Cecret/wiki/Tutorial_5)
+To be added:
+ - phylogenetics
+ - nanopore
+ - organism with nextclade options
+ - novel virus (transporting people back to 2020)
 
-Please [submit an issue](https://github.com/UPHL-BioNGS/Cecret/issues) if these stop working of if you would like additional examples to work through.
+Please [submit an issue](https://github.com/UPHL-BioNGS/Cecret/issues) if these stop working of if there is a use-case that would benefit from a detailed walkthrough.
