@@ -15,6 +15,34 @@ nextflow run UPHL-BioNGS/Cecret -c <path to custom config file>
 
 In general, values specified in a custom config file override the default values defined in the workflow.
 
+## Adjusting Tool-Specific Option Strings
+
+To avoid parameter bloat, Cecret passes command-line options directly to wrapped tools using dedicated string parameters (params.<tool>_options). This design allows power users to modify any tool flag or model without modifying the core pipeline code. While pre-configured execution profiles (e.g., `-profile mpx`, `-profile artic_V5_3_2`) handle standard species and primer setups automatically, they can easily be overridden in a custom `-c` config file when analyzing non-standard organisms or custom library preps.
+
+Frequently Customized Option Strings
+ARTIC (Nanopore): Adjust read length bounds, normalization limits, or Nanopore models.
+
+```Groovy
+params.artic_options = '--normalise 500 --model r1041_e82_400bps_sup_v500'
+params.artic_read_filtering_options = '--min-length 300 --max-length 1200'
+```
+iVar (Consensus & Variants): Modify quality score thresholds (-q), variant frequency cutoffs (-t), or depth constraints.
+
+```Groovy
+params.ivar_consensus_options = '-q 25 -t 0.75 -n N'
+params.ivar_variants_options  = '-q 25 -t 0.25'
+```
+
+BBNorm (Read Normalization): Change target depth or minimum depth requirements.
+```Groovy
+params.bbnorm_options = 'target=100 min=2'
+```
+
+IQ-TREE (Phylogeny): Change substitution models or search parameters.
+```Groovy
+params.iqtree_options = '-m HKY+G -B 1000'
+```
+
 ## Example usage
 
 In this example case, an end user would like to use this workflow for some amplicon-based library prep of a new virus impacting human health. The end user would need to add in some reference files as well as adjust some of the parameters of the workflow. Their fastq files are already prepared in a sample sheet.
